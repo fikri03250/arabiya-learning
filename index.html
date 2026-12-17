@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-theme="andalusia">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تَعَلَّمِ الْعَرَبِيَّةَ بِالْمُتْعَةِ — Platform Pembelajaran Bahasa Arab Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* ==========================================================================
+       SISTEM PALET WARNA MULTI-TEMA (4 TEMA)
+       ========================================================================== */
+    :root, [data-theme="andalusia"] {
+      --bg-main: #FDFBF7;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #ECFDF5;
+      --bg-card-alt: #F6F3EA;
+      --header-bg: rgba(15, 81, 50, 0.96);
+      --hero-grad: linear-gradient(135deg, #0F5132 0%, #059669 55%, #0D6E52 100%);
+      --primary: #0F5132;
+      --primary-hover: #059669;
+      --primary-soft: #D1FAE5;
+      --accent: #D4AF37;
+      --accent-dark: #B45309;
+      --accent-soft: #FEF3C7;
+      --text-main: #0F5132;
+      --text-body: #1E293B;
+      --text-muted: #475569;
+      --border: #A7F3D0;
+      --border-neutral: #E5E0D3;
+      --shadow-sm: 0 4px 14px rgba(15, 81, 50, 0.08);
+      --shadow-md: 0 12px 30px rgba(15, 81, 50, 0.14);
+    }
+
+    [data-theme="safir"] {
+      --bg-main: #EFF6FF;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #DBEAFE;
+      --bg-card-alt: #F8FAFC;
+      --header-bg: rgba(11, 31, 58, 0.96);
+      --hero-grad: linear-gradient(135deg, #07152B 0%, #1E3A8A 55%, #0284C7 100%);
+      --primary: #1D4ED8;
+      --primary-hover: #1E40AF;
+      --primary-soft: #DBEAFE;
+      --accent: #D4AF37;
+      --accent-dark: #92400E;
+      --accent-soft: #FEF3C7;
+      --text-main: #0B1F3A;
+      --text-body: #0F172A;
+      --text-muted: #475569;
+      --border: #BFDBFE;
+      --border-neutral: #E2E8F0;
+      --shadow-sm: 0 4px 14px rgba(11, 31, 58, 0.07);
+      --shadow-md: 0 12px 28px rgba(11, 31, 58, 0.12);
+    }
+
+    [data-theme="senja"] {
+      --bg-main: #FFF7ED;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #FFEDD5;
+      --bg-card-alt: #FFFBEB;
+      --header-bg: rgba(76, 29, 149, 0.96);
+      --hero-grad: linear-gradient(135deg, #4C1D95 0%, #9D174D 52%, #EA580C 100%);
+      --primary: #C2410C;
+      --primary-hover: #9A3412;
+      --primary-soft: #FFEDD5;
+      --accent: #D97706;
+      --accent-dark: #92400E;
+      --accent-soft: #FEF3C7;
+      --text-main: #7C2D12;
+      --text-body: #292524;
+      --text-muted: #57534E;
+      --border: #FED7AA;
+      --border-neutral: #E7E5E4;
+      --shadow-sm: 0 4px 14px rgba(124, 45, 18, 0.07);
+      --shadow-md: 0 12px 28px rgba(124, 45, 18, 0.12);
+    }
+
+    [data-theme="night"] {
+      --bg-main: #0B1120;
+      --bg-surface: #1E293B;
+      --bg-soft: #0F172A;
+      --bg-card-alt: #162032;
+      --header-bg: rgba(15, 23, 42, 0.97);
+      --hero-grad: linear-gradient(135deg, #090D16 0%, #0F172A 50%, #0F5132 100%);
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.18);
+      --accent: #FBBF24;
+      --accent-dark: #F59E0B;
+      --accent-soft: rgba(251, 191, 36, 0.16);
+      --text-main: #F8FAFC;
+      --text-body: #E2E8F0;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --border-neutral: #334155;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .ar {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.05;
+    }
+    .ar-hero {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.65;
+    }
+
+    .brand-mark-svg {
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
+      transition: transform 0.3s ease;
+    }
+    .brand-mark-svg:hover { transform: scale(1.03); }
+
+    /* BINGKAI 1 OBJEK TUNGGAL FOKUS */
+    .single-obj-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-neutral);
+      background: #FFFDF7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6), 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .single-obj-frame svg { width: 100%; height: 100%; display: block; }
+
+    /* HEADER & NAVIGASI */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+    }
+    .nav-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0.55rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; cursor: pointer; flex-shrink: 0; }
+    .brand-logo-wrap { width: 48px; height: 48px; flex-shrink: 0; }
+    .brand-meta h1 { font-size: 1.05rem; color: #FDE68A; font-weight: 700; line-height: 1.25; }
+    .brand-meta span { font-size: 0.7rem; color: #E2E8F0; display: block; font-weight: 600; }
+
+    .nav-menu { display: flex; align-items: center; gap: 0.22rem; list-style: none; }
+    .nav-link {
+      background: transparent; border: 1px solid transparent; color: #F1F5F9;
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; min-height: 38px;
+      padding: 0.4rem 0.66rem; border-radius: 10px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.32rem; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .nav-link:hover { background: rgba(255, 255, 255, 0.12); color: #FDE68A; }
+    .nav-link.active {
+      background: linear-gradient(135deg, #FDE047, #D4AF37); color: #0F5132;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.38);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    .theme-dots {
+      display: flex; align-items: center; gap: 0.32rem;
+      background: rgba(255, 255, 255, 0.1); padding: 0.28rem 0.45rem;
+      border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .theme-dot { width: 19px; height: 19px; border-radius: 50%; border: 2px solid #FFFFFF; cursor: pointer; transition: transform 0.2s; }
+    .theme-dot:hover { transform: scale(1.2); }
+
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; min-height: 36px;
+      padding: 0.32rem 0.7rem; border-radius: 99px; font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1); color: #FFFFFF; transition: all 0.2s;
+    }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .pill-btn.gold { background: rgba(212, 175, 55, 0.22); border-color: rgba(253, 224, 71, 0.55); color: #FDE68A; }
+    .pill-btn.gold:hover { background: #F59E0B; color: #0F172A; }
+
+    .mobile-menu-btn {
+      display: none; background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25); color: #FDE68A;
+      min-width: 40px; min-height: 40px; border-radius: 10px;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    main { max-width: 1380px; margin: 0 auto; padding: 1.65rem 1.15rem 4rem; min-height: calc(100vh - 160px); }
+    .view-section { display: none; animation: fadeSlide 0.28s ease forwards; }
+    .view-section.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border-neutral);
+      border-radius: 20px; padding: 1.35rem; box-shadow: var(--shadow-sm);
+    }
+    .subcard {
+      background: var(--bg-card-alt); border: 1px solid var(--border-neutral);
+      border-radius: 16px; padding: 1.1rem;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.26rem 0.72rem;
+      border-radius: 99px; font-size: 0.72rem; font-weight: 800;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid var(--border); margin-bottom: 0.38rem;
+    }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end;
+      justify-content: space-between; gap: 0.9rem; margin-bottom: 1.2rem;
+    }
+    .section-head h2 { font-size: 1.48rem; font-weight: 800; color: var(--text-main); line-height: 1.25; }
+    .section-head p { font-size: 0.88rem; color: var(--text-muted); max-width: 680px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      min-height: 42px; padding: 0.52rem 1.05rem; border-radius: 12px;
+      font-family: inherit; font-size: 0.84rem; font-weight: 700;
+      border: none; cursor: pointer; transition: all 0.2s ease; text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-gold { background: linear-gradient(135deg, #FDE047, #D4AF37); color: #0F5132; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-outline { background: var(--bg-surface); color: var(--text-main); border: 1.5px solid var(--border-neutral); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .btn-glass { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .btn-rose { background: #FFE4E6; color: #BE123C; border: 1px solid #FECDD3; }
+    .btn-sm { min-height: 36px; padding: 0.38rem 0.8rem; font-size: 0.78rem; border-radius: 10px; }
+    .btn-xs { min-height: 32px; padding: 0.24rem 0.6rem; font-size: 0.72rem; border-radius: 8px; }
+
+    /* HERO BANNER */
+    .hero-banner {
+      background: var(--hero-grad); border-radius: 26px; padding: 2rem; color: #FFFFFF;
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 1.75rem; align-items: center;
+      box-shadow: var(--shadow-md); margin-bottom: 1.6rem; border: 1px solid rgba(212, 175, 55, 0.45);
+      position: relative; overflow: hidden;
+    }
+    .hero-logo-box {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(253, 224, 71, 0.38);
+      border-radius: 22px; padding: 1.25rem; text-align: center;
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.95rem; margin-bottom: 1.35rem; }
+    .stat-box {
+      background: var(--bg-surface); border: 1px solid var(--border-neutral);
+      border-radius: 16px; padding: 0.95rem; display: flex; align-items: center; gap: 0.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+
+    /* PROGRESS BAR */
+    .prog-track { width: 100%; height: 9px; border-radius: 99px; background: var(--border-neutral); overflow: hidden; margin-top: 0.35rem; }
+    .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.35s ease; }
+
+    .tab-bar {
+      display: flex; flex-wrap: wrap; gap: 0.38rem; padding: 0.4rem;
+      background: var(--bg-card-alt); border: 1px solid var(--border-neutral);
+      border-radius: 14px; margin-bottom: 1.15rem;
+    }
+    .tab-chip {
+      min-height: 38px; padding: 0.38rem 0.78rem; border-radius: 10px; border: none;
+      background: transparent; font-family: inherit; font-size: 0.78rem; font-weight: 700;
+      color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .tab-chip.active { background: var(--primary); color: #FFFFFF; }
+
+    .pedagogic-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      border-radius: 14px; padding: 0.68rem 0.95rem; margin-bottom: 1.1rem;
+    }
+
+    .audio-speaking-banner {
+      display: none; align-items: center; gap: 0.6rem;
+      background: var(--primary-soft); border: 1px solid var(--primary); color: var(--text-main);
+      padding: 0.5rem 0.88rem; border-radius: 12px; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.95rem;
+    }
+    .audio-speaking-banner.active { display: flex; }
+
+    .dialogue-box {
+      background: var(--bg-surface); border: 1px solid var(--border-neutral);
+      border-right: 4px solid var(--primary); border-radius: 14px; padding: 0.9rem 1.05rem; margin-bottom: 0.7rem;
+    }
+    .dialogue-box.alt { border-right-color: var(--accent); }
+
+    /* FLASHCARD 3D 1 OBJEK TUNGGAL */
+    .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: 0.95rem; }
+    .flashcard { perspective: 1000px; height: 295px; cursor: pointer; }
+    .flashcard-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .flashcard-front, .flashcard-back {
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 0.9rem;
+      border: 1.5px solid var(--border-neutral); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .flashcard-front { background: var(--bg-surface); }
+    .flashcard.memorized .flashcard-front { border-color: var(--primary); background: var(--primary-soft); }
+    .flashcard-back { background: var(--hero-grad); color: #FFFFFF; transform: rotateY(180deg); border-color: var(--accent); }
+
+    /* GALERI FOKUS 1 OBJEK */
+    .obj-gallery-card {
+      background: var(--bg-surface); border: 1px solid var(--border-neutral);
+      border-radius: 16px; padding: 0.8rem; text-align: center; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .obj-gallery-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); border-color: var(--primary); }
+
+    .quiz-opt {
+      width: 100%; text-align: left; min-height: 44px; padding: 0.6rem 0.9rem;
+      background: var(--bg-surface); border: 1.5px solid var(--border-neutral);
+      border-radius: 12px; font-family: inherit; font-size: 0.86rem; font-weight: 700;
+      color: var(--text-body); cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    }
+    .quiz-opt:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-opt.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .quiz-opt.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+    .quiz-opt.wrong { background: #FFE4E6; border-color: #E11D48; color: #9F1239; }
+
+    .feedback-box { margin-top: 0.7rem; padding: 0.75rem 0.95rem; border-radius: 12px; font-size: 0.84rem; font-weight: 600; display: none; }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+    .feedback-box.err { background: #FFE4E6; color: #9F1239; border: 1px solid #FDA4AF; }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%; min-height: 42px; padding: 0.55rem 0.85rem;
+      border: 1.5px solid var(--border-neutral); border-radius: 12px;
+      font-family: inherit; font-size: 0.88rem; background: var(--bg-surface); color: var(--text-body);
+    }
+    .arabic-input {
+      width: 100%; direction: rtl; text-align: right; font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.45rem; padding: 0.65rem 0.95rem; border: 1.5px solid var(--border-neutral);
+      border-radius: 12px; background: var(--bg-surface); color: var(--text-body); margin-bottom: 0.55rem;
+    }
+    .arab-kbd { display: flex; flex-wrap: wrap; gap: 0.32rem; direction: rtl; margin-bottom: 0.7rem; }
+    .kbd-key {
+      min-width: 36px; min-height: 36px; padding: 0.22rem 0.45rem; border-radius: 9px;
+      border: 1px solid var(--border-neutral); background: var(--bg-surface); color: var(--text-main);
+      font-family: 'Noto Naskh Arabic', serif; font-size: 1.15rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* XR LAB: VR 360, AR KAMERA & 3D OBJEK */
+    .xr-viewport {
+      position: relative; width: 100%; height: 390px; border-radius: 20px;
+      overflow: hidden; border: 2px solid var(--primary); background: #0F172A;
+    }
+    .vr-pano {
+      position: absolute; inset: 0; width: 220%; height: 100%;
+      background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 48%, #FDE68A 48.2%, #E5E0D3 100%);
+      display: flex; align-items: center; justify-content: space-around;
+      cursor: grab; user-select: none; transition: transform 0.08s linear;
+    }
+    .vr-pano:active { cursor: grabbing; }
+    .vr-stereo .vr-pano { width: 100%; }
+    .ar-hud {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; pointer-events: none; padding: 1rem;
+    }
+    .ar-holo-card {
+      pointer-events: auto;
+      background: rgba(15, 81, 50, 0.88); backdrop-filter: blur(8px);
+      border: 2px solid #FDE047; border-radius: 20px; padding: 1rem 1.25rem;
+      text-align: center; color: #FFFFFF; box-shadow: 0 18px 36px rgba(0,0,0,0.4);
+      transform: perspective(600px) rotateY(-4deg); animation: floatCard 3s ease-in-out infinite;
+    }
+    @keyframes floatCard { 0%,100%{transform:perspective(600px) translateY(0) rotateY(-4deg);} 50%{transform:perspective(600px) translateY(-8px) rotateY(4deg);} }
+
+    .xr-3d-stage {
+      perspective: 900px; height: 320px; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at center, rgba(15,81,50,0.16), transparent 70%);
+      border-radius: 18px; border: 1px dashed var(--primary); overflow: hidden;
+    }
+    .xr-3d-object {
+      width: 240px; height: 190px; transform-style: preserve-3d;
+      transition: transform 0.15s ease-out; cursor: grab; position: relative;
+    }
+
+    /* SERTIFIKAT DIGITAL */
+    .certificate-card {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 52%, #ECFDF5 100%);
+      border: 6px double #D4AF37; border-radius: 24px; padding: 2.2rem 1.6rem;
+      text-align: center; color: #0F5132; margin-top: 1.1rem; box-shadow: var(--shadow-md);
+    }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(6, 30, 24, 0.72);
+      backdrop-filter: blur(5px); z-index: 2000; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-surface); border-radius: 22px; max-width: 680px; width: 100%;
+      padding: 1.5rem; border: 1.5px solid var(--accent); max-height: 90vh; overflow-y: auto;
+    }
+    .toast-wrap { position: fixed; bottom: 1.2rem; right: 1.2rem; z-index: 3000; display: flex; flex-direction: column; gap: 0.45rem; pointer-events: none; }
+    .toast-item { background: #0F5132; color: #FFFFFF; padding: 0.68rem 1rem; border-radius: 14px; font-size: 0.8rem; font-weight: 700; box-shadow: 0 10px 24px rgba(0,0,0,0.28); border: 1px solid #D4AF37; }
+
+    footer {
+      background: var(--header-bg); color: #E2E8F0; padding: 2rem 1.15rem;
+      border-top: 2px solid rgba(212, 175, 55, 0.45); text-align: center; font-size: 0.82rem;
+    }
+
+    @media print {
+      header, footer, .no-print, .section-head { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .certificate-card { border: 6px double #B45309; box-shadow: none; }
+    }
+    @media (max-width: 1120px) { .grid-4, .stats-grid { grid-template-columns: repeat(2, 1fr); } .hero-banner { grid-template-columns: 1fr; text-align: center; } }
+    @media (max-width: 960px) {
+      .mobile-menu-btn { display: inline-flex; }
+      .nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--header-bg); flex-direction: column; align-items: stretch; padding: 0.8rem 1.15rem; border-bottom: 2px solid #D4AF37; }
+      .nav-menu.open { display: flex; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) { .grid-4, .stats-grid { grid-template-columns: 1fr; } .brand-meta span { display: none; } }
+  </style>
+</head>
+<body>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <!-- HEADER & NAVIGASI UTAMA -->
+  <header>
+    <div class="nav-shell">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-logo-wrap" id="headerLogoHost"></div>
+        <div class="brand-meta">
+          <h1 class="ar">تَعَلَّمِ الْعَرَبِيَّةَ بِالْمُتْعَةِ</h1>
+          <span>Platform Bahasa Arab Interaktif • Kelas VII MTs</span>
+        </div>
+      </div>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><button class="nav-link active" data-view="home" onclick="switchView('home')"><i data-lucide="home" style="width:15px;"></i> Home</button></li>
+        <li><button class="nav-link" data-view="materi" onclick="switchView('materi')"><i data-lucide="book-open" style="width:15px;"></i> Materi</button></li>
+        <li><button class="nav-link" data-view="latihan" onclick="switchView('latihan')"><i data-lucide="gamepad-2" style="width:15px;"></i> Latihan & XR</button></li>
+        <li><button class="nav-link" data-view="diskusi" onclick="switchView('diskusi')"><i data-lucide="message-square" style="width:15px;"></i> Diskusi</button></li>
+        <li><button class="nav-link" data-view="evaluasi" onclick="switchView('evaluasi')"><i data-lucide="award" style="width:15px;"></i> Evaluasi</button></li>
+        <li><button class="nav-link" data-view="tugas" onclick="switchView('tugas')"><i data-lucide="folder-check" style="width:15px;"></i> Tugas</button></li>
+        <li><button class="nav-link" data-view="referensi" onclick="switchView('referensi')"><i data-lucide="library" style="width:15px;"></i> Referensi</button></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="theme-dots" title="Ganti Tema Warna">
+          <button class="theme-dot" style="background:#0F5132;" onclick="setTheme('andalusia')" title="Zamrud Andalusia"></button>
+          <button class="theme-dot" style="background:#1D4ED8;" onclick="setTheme('safir')" title="Safir Madinah"></button>
+          <button class="theme-dot" style="background:#C2410C;" onclick="setTheme('senja')" title="Senja Maroko"></button>
+          <button class="theme-dot" style="background:#0F172A;" onclick="setTheme('night')" title="Mode Malam"></button>
+        </div>
+        <button class="pill-btn" onclick="openModal('profileModal')"><i data-lucide="user" style="width:13px;"></i> <span id="headerStudentText">Santri • VII-A</span></button>
+        <button class="pill-btn gold" onclick="openTeacherDashboard()"><i data-lucide="shield-check" style="width:13px;"></i> <span>Mode Guru</span></button>
+        <button class="mobile-menu-btn" onclick="document.getElementById('navMenu').classList.toggle('open')" aria-label="Menu"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: HOME / DASHBOARD -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-banner">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:0.4rem; background:rgba(255,255,255,0.14); border:1px solid rgba(253,224,71,0.45); padding:0.32rem 0.85rem; border-radius:99px; font-size:0.76rem; font-weight:700; margin-bottom:0.75rem; color:#FDE68A;">
+            <span>✨</span> <span>Media Pembelajaran Bahasa Arab • Kelas VII MTs</span>
+          </div>
+          <div class="ar-hero" style="font-size:2.75rem; font-weight:700; color:#FDE047;">تَعَلَّمِ الْعَرَبِيَّةَ بِالْمُتْعَةِ</div>
+          <h2 style="font-size:1.72rem; font-weight:800; line-height:1.25; margin:0.25rem 0 0.65rem;">
+            Belajar Bahasa Arab dengan Menyenangkan untuk Kelas VII MTs
+          </h2>
+          <p style="font-size:0.92rem; color:#F1F5F9; max-width:620px; margin-bottom:1.25rem;">
+            4 Bab Pembelajaran Terpadu • 7 Langkah Terarah • Laboratorium XR (VR 360°, AR Kamera, 3D Objek) • 4 Mini-Game Edukatif • Audio Kecepatan Ganda • Mode Harakat & Dasbor Guru.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <button class="btn btn-gold" onclick="switchView('materi')"><i data-lucide="play-circle"></i> Mulai Belajar 4 Bab</button>
+            <button class="btn btn-glass" onclick="switchView('latihan')"><i data-lucide="box"></i> Buka Lab XR & Game</button>
+          </div>
+        </div>
+        <div class="hero-logo-box">
+          <div id="heroLogoHost" style="width:168px; height:168px; margin-bottom:0.55rem;"></div>
+          <div style="font-size:2rem; font-weight:800; color:#FDE047;" id="heroXpBadge">150 XP</div>
+          <div style="display:inline-block; padding:0.22rem 0.78rem; border-radius:99px; background:#FDE047; color:#0F5132; font-weight:800; font-size:0.76rem; margin-top:0.2rem;" id="heroRankBadge">Pangkat: Pemula Ceria</div>
+          <div style="margin-top:0.55rem; font-size:0.8rem; color:#F1F5F9;">🔥 Streak: <strong id="heroStreakText">1 Hari</strong></div>
+        </div>
+      </div>
+
+      <!-- STATISTIK UTAMA -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-icon" style="background:#D1FAE5; color:#0F5132;"><i data-lucide="book-check"></i></div>
+          <div><div style="font-size:1.28rem; font-weight:800;" id="statStepsDone">0 / 28</div><div style="font-size:0.76rem; color:var(--text-muted);">Tahap Selesai</div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon" style="background:#FEF3C7; color:#B45309;"><i data-lucide="layers"></i></div>
+          <div><div style="font-size:1.28rem; font-weight:800;" id="statMemWords">0 / 19</div><div style="font-size:0.76rem; color:var(--text-muted);">Kosakata Hafal</div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon" style="background:#DBEAFE; color:#1D4ED8;"><i data-lucide="sparkles"></i></div>
+          <div><div style="font-size:1.28rem; font-weight:800;" id="statTotalXp">150 XP</div><div style="font-size:0.76rem; color:var(--text-muted);">Total XP</div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon" style="background:#F3E8FF; color:#7E22CE;"><i data-lucide="award"></i></div>
+          <div><div style="font-size:1.28rem; font-weight:800;" id="statExamScore">Belum</div><div style="font-size:0.76rem; color:var(--text-muted);">Skor Evaluasi</div></div>
+        </div>
+      </div>
+
+      <!-- PROGRES 4 MAHARAH & 3 ANASHIR -->
+      <div class="grid-2" style="margin-bottom:1.85rem;">
+        <div class="card">
+          <span class="eyebrow"><i data-lucide="target" style="width:13px;"></i> 4 Maharah (Keterampilan Berbahasa)</span>
+          <div id="homeMaharahBars" style="display:flex; flex-direction:column; gap:0.75rem; margin-top:0.5rem;"></div>
+        </div>
+        <div class="card">
+          <span class="eyebrow"><i data-lucide="puzzle" style="width:13px;"></i> 3 Anashir (Unsur Kebahasaan)</span>
+          <div id="homeAnashirBars" style="display:flex; flex-direction:column; gap:0.75rem; margin-top:0.5rem;"></div>
+        </div>
+      </div>
+
+      <!-- 4 BAB MATERI -->
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i data-lucide="compass" style="width:13px;"></i> Kurikulum Kelas VII MTs</span>
+          <h2>Pilih Bab Pembelajaran</h2>
+        </div>
+      </div>
+      <div class="grid-4" id="homeChaptersGrid" style="margin-bottom:1.85rem;"></div>
+
+      <!-- GALERI FOKUS 1 OBJEK TUNGGAL -->
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i data-lucide="image" style="width:13px;"></i> Galeri Kosakata Bergambar</span>
+          <h2>Kosakata Harian Pilihan</h2>
+          <p>Ketuk setiap gambar di bawah ini untuk mendengarkan pelafalan Bahasa Arabnya.</p>
+        </div>
+      </div>
+      <div class="grid-4" id="homeSingleObjectGallery"></div>
+    </section>
+
+    <!-- VIEW 2: MATERI (4 BAB x 7 LANGKAH) -->
+    <section id="view-materi" class="view-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i data-lucide="book-open" style="width:13px;"></i> Pembelajaran Terintegrasi</span>
+          <h2 id="materiChapterTitle">Bab 1: التَّعَارُفُ (Perkenalan)</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="switchView('home')">← Kembali ke Home</button>
+      </div>
+      <div class="tab-bar" id="materiBabSelector"></div>
+      <div class="pedagogic-bar">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+          <span style="font-size:0.78rem; font-weight:800; color:var(--text-main);">Kecepatan Audio:</span>
+          <button class="btn btn-xs btn-primary" id="btnSpeedNormal" onclick="setAudioSpeed(0.95)">Normal (1.0x)</button>
+          <button class="btn btn-xs btn-outline" id="btnSpeedSlow" onclick="setAudioSpeed(0.7)">Lambat (0.75x)</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+          <button class="btn btn-xs btn-outline" id="btnToggleHarakat" onclick="toggleHarakat()">Sembunyikan Harakat (Mode Gundul)</button>
+          <button class="btn btn-xs btn-outline" id="btnToggleTrans" onclick="toggleTranslation()">Sembunyikan Terjemahan</button>
+        </div>
+      </div>
+      <div class="audio-speaking-banner" id="audioVisualBanner"><span id="audioVisualText">🔊 Melafalkan...</span></div>
+      <div class="tab-bar" id="stepTabsBar">
+        <button class="tab-chip active" data-step="istima" onclick="selectStep('istima')">1. 🎧 Istima'</button>
+        <button class="tab-chip" data-step="kalam" onclick="selectStep('kalam')">2. 🗣️ Kalam</button>
+        <button class="tab-chip" data-step="qiraah" onclick="selectStep('qiraah')">3. 📖 Qira'ah</button>
+        <button class="tab-chip" data-step="kitabah" onclick="selectStep('kitabah')">4. ✍️ Kitabah</button>
+        <button class="tab-chip" data-step="ashwat" onclick="selectStep('ashwat')">5. 🔊 Ashwat</button>
+        <button class="tab-chip" data-step="mufradat" onclick="selectStep('mufradat')">6. 🗂️ Mufradat & Kamus</button>
+        <button class="tab-chip" data-step="tarakib" onclick="selectStep('tarakib')">7. 🧩 Tarakib</button>
+      </div>
+      <div class="card" id="lessonWorkspace"></div>
+    </section>
+
+    <!-- VIEW 3: LATIHAN & LABORATORIUM IMERSIF XR -->
+    <section id="view-latihan" class="view-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i data-lucide="gamepad-2" style="width:13px;"></i> Gamifikasi & Realitas Imersif</span>
+          <h2>Laboratorium XR & 4 Mini-Game Edukatif</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="switchView('home')">← Kembali ke Home</button>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-chip active" id="arenaTabGames" onclick="switchArenaMode('games')">🎮 4 Mini-Game Edukatif</button>
+        <button class="tab-chip" id="arenaTabVR" onclick="switchArenaMode('vr')">🥽 VR 360° Jelajah Ruangan</button>
+        <button class="tab-chip" id="arenaTabAR" onclick="switchArenaMode('ar')">📱 AR Kamera Langsung</button>
+        <button class="tab-chip" id="arenaTab3D" onclick="switchArenaMode('3d')">🧊 XR 3D Objek Interaktif</button>
+      </div>
+
+      <!-- PANEL GAMES -->
+      <div id="arenaPanelGames">
+        <div class="tab-bar">
+          <button class="tab-chip active" data-game="visual" onclick="selectMiniGame('visual')">1. 🎯 Tebak Visual</button>
+          <button class="tab-chip" data-game="match" onclick="selectMiniGame('match')">2. 🔗 Cocokkan Mufradat</button>
+          <button class="tab-chip" data-game="blitz" onclick="selectMiniGame('blitz')">3. ⚡ Kuis Kilat 60 Detik</button>
+          <button class="tab-chip" data-game="hijaiyah" onclick="selectMiniGame('hijaiyah')">4. 🧩 Susun Huruf Hijaiyah</button>
+        </div>
+        <div class="card" id="miniGameWorkspace"></div>
+      </div>
+
+      <!-- PANEL VR 360 -->
+      <div id="arenaPanelVR" class="card" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.65rem; margin-bottom:0.85rem;">
+          <div>
+            <h3 style="font-size:1.1rem; font-weight:800; color:var(--text-main);">🥽 VR 360° Jelajah Ruangan Kelas & Rumah</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Geser (drag) panorama untuk mencari objek <strong>بَابٌ (Pintu)</strong> atau <strong>نَافِذَةٌ (Jendela)</strong> (+30 XP).</p>
+          </div>
+          <div style="display:flex; gap:0.45rem;">
+            <button class="btn btn-outline btn-xs" onclick="toggleVRStereo()">Mode Cardboard Split</button>
+            <button class="btn btn-gold btn-xs" onclick="addXP(30,'Misi VR 360° Selesai'); showToast('Misi VR selesai! +30 XP')">Klaim Misi (+30 XP)</button>
+          </div>
+        </div>
+        <div class="xr-viewport" id="vrViewport">
+          <div class="vr-pano" id="vrPano">
+            <div style="text-align:center; cursor:pointer;" onclick="speakArabic('بَابٌ'); showToast('Ditemukan: بَابٌ (Pintu)!')">
+              <div id="vrObjBab" style="width:155px; height:125px;"></div>
+              <span class="eyebrow">بَابٌ (Pintu)</span>
+            </div>
+            <div style="text-align:center; cursor:pointer;" onclick="speakArabic('سَبُّورَةٌ'); showToast('Ditemukan: سَبُّورَةٌ (Papan Tulis)!')">
+              <div id="vrObjSab" style="width:165px; height:125px;"></div>
+              <span class="eyebrow">سَبُّورَةٌ (Papan Tulis)</span>
+            </div>
+            <div style="text-align:center; cursor:pointer;" onclick="speakArabic('نَافِذَةٌ'); showToast('Ditemukan: نَافِذَةٌ (Jendela)!')">
+              <div id="vrObjNaf" style="width:155px; height:125px;"></div>
+              <span class="eyebrow">نَافِذَةٌ (Jendela)</span>
+            </div>
+            <div style="text-align:center; cursor:pointer;" onclick="speakArabic('مَكْتَبٌ'); showToast('Ditemukan: مَكْتَبٌ (Meja)!')">
+              <div id="vrObjMak" style="width:155px; height:125px;"></div>
+              <span class="eyebrow">مَكْتَبٌ (Meja)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL AR KAMERA -->
+      <div id="arenaPanelAR" class="card" style="display:none;">
+        <div class="grid-2">
+          <div class="xr-viewport" style="background:linear-gradient(135deg,#0F172A,#0F5132);">
+            <video id="arVideo" autoplay playsinline muted style="width:100%; height:100%; object-fit:cover; display:none;"></video>
+            <div id="arFallbackBg" style="position:absolute; inset:0; background:radial-gradient(circle at 30% 30%, rgba(5,150,105,0.28), #0F172A); display:flex; align-items:flex-end; justify-content:center; padding:0.75rem; color:#94A3B8; font-size:0.74rem;">Mode Simulasi Kelas AR Aktif (Kamera opsional)</div>
+            <div class="ar-hud">
+              <div class="ar-holo-card">
+                <div style="width:170px; height:125px; margin:0 auto 0.45rem;" id="arObjHost"></div>
+                <div class="ar" style="font-size:1.9rem; color:#FDE047; font-weight:700; line-height:1.25;" id="arArLabel">كِتَابٌ</div>
+                <div style="font-size:0.9rem; font-weight:700;" id="arIdLabel">Buku</div>
+              </div>
+            </div>
+          </div>
+          <div class="subcard" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem;">
+            <div>
+              <h3 style="font-size:1.05rem; font-weight:800; color:var(--text-main); margin-bottom:0.45rem;">📱 Kontrol AR Kamera Langsung</h3>
+              <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.75rem;">Aktifkan kamera untuk memproyeksikan kartu hologram 3D ke dunia nyata, atau gunakan mode simulasi.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.85rem;">
+                <button class="btn btn-primary btn-sm" onclick="startARCamera()"><i data-lucide="camera"></i> Aktifkan Kamera</button>
+                <button class="btn btn-gold btn-sm" onclick="addXP(20,'Tangkapan AR Disimpan'); showToast('Foto AR berhasil ditangkap! +20 XP')"><i data-lucide="aperture"></i> Tangkap AR (+20 XP)</button>
+              </div>
+              <div style="font-size:0.8rem; font-weight:700; margin-bottom:0.4rem;">Pilih Objek Hologram:</div>
+              <div id="arObjPicker" style="display:flex; flex-wrap:wrap; gap:0.38rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL XR 3D OBJEK -->
+      <div id="arenaPanel3D" class="card" style="display:none;">
+        <div class="grid-2">
+          <div>
+            <div class="xr-3d-stage" id="xr3dStage">
+              <div class="xr-3d-object" id="xr3dObj"></div>
+            </div>
+            <div style="display:flex; justify-content:center; gap:0.45rem; margin-top:0.75rem;">
+              <button class="btn btn-outline btn-xs" onclick="set3DModel('haqibah')">Tas Sekolah (حَقِيبَةٌ)</button>
+              <button class="btn btn-outline btn-xs" onclick="set3DModel('bait')">Rumahku (بَيْتٌ)</button>
+              <button class="btn btn-gold btn-xs" onclick="addXP(25,'Eksplorasi 3D Selesai'); showToast('Eksplorasi 3D selesai! +25 XP')">Klaim +25 XP</button>
+            </div>
+          </div>
+          <div class="subcard">
+            <h3 style="font-size:1.05rem; font-weight:800; color:var(--text-main); margin-bottom:0.5rem;">Hotspot Kosakata 3D</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.75rem;">Arahkan kursor atau sentuh area objek di sebelah kiri untuk memutar sudut pandang 3D.</p>
+            <div id="xr3dHotspots" style="display:flex; flex-direction:column; gap:0.45rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: FORUM DISKUSI -->
+    <section id="view-diskusi" class="view-section">
+      <div class="section-head">
+        <div><span class="eyebrow">Kolaborasi</span><h2>Forum Diskusi Kelas VII MTs</h2></div>
+        <button class="btn btn-outline btn-sm" onclick="switchView('home')">← Kembali</button>
+      </div>
+      <div class="card" style="margin-bottom:1.15rem;">
+        <div class="grid-2" style="margin-bottom:0.6rem;">
+          <select id="forumTopic" class="form-select">
+            <option value="Bab 1: At-Ta'aruf">Bab 1: At-Ta'aruf</option>
+            <option value="Bab 2: Al-Usrah wa al-Bait">Bab 2: Al-Usrah wa al-Bait</option>
+            <option value="Bab 3: Al-Madrasah wa al-Fashl">Bab 3: Al-Madrasah wa al-Fashl</option>
+            <option value="Bab 4: Al-Ansyithah al-Yaumiyyah">Bab 4: Al-Ansyithah al-Yaumiyyah</option>
+          </select>
+          <input type="text" id="forumArInput" class="arabic-input" style="margin:0; font-size:1.25rem;" placeholder="السَّلَامُ عَلَيْكُمْ..." />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.6rem;">
+          <button class="btn btn-outline btn-xs ar" onclick="document.getElementById('forumArInput').value+='السَّلَامُ عَلَيْكُمْ '">السَّلَامُ عَلَيْكُمْ</button>
+          <button class="btn btn-outline btn-xs ar" onclick="document.getElementById('forumArInput').value+='شُكْرًا كَثِيرًا '">شُكْرًا كَثِيرًا</button>
+          <button class="btn btn-outline btn-xs ar" onclick="document.getElementById('forumArInput').value+='جَزَاكَ اللّٰهُ خَيْرًا '">جَزَاكَ اللّٰهُ خَيْرًا</button>
+          <button class="btn btn-outline btn-xs ar" onclick="document.getElementById('forumArInput').value+='بَارَكَ اللّٰهُ فِيكَ '">بَارَكَ اللّٰهُ فِيكَ</button>
+        </div>
+        <textarea id="forumIdInput" class="form-textarea" rows="2" placeholder="Tuliskan pesan atau pertanyaanmu..." style="margin-bottom:0.6rem;"></textarea>
+        <button class="btn btn-primary btn-sm" onclick="submitForumPost()"><i data-lucide="send"></i> Kirim Diskusi (+15 XP)</button>
+      </div>
+      <div class="card" id="forumFeedList"></div>
+    </section>
+
+    <!-- VIEW 5: SOAL EVALUASI -->
+    <section id="view-evaluasi" class="view-section">
+      <div class="section-head">
+        <div><span class="eyebrow">Asesmen Akhir</span><h2>Evaluasi 12 Soal & Sertifikat Digital</h2></div>
+        <button class="btn btn-outline btn-sm" onclick="switchView('home')">← Kembali</button>
+      </div>
+      <div class="card" id="examWorkspace"></div>
+    </section>
+
+    <!-- VIEW 6: TUGAS AUTOSAVE -->
+    <section id="view-tugas" class="view-section">
+      <div class="section-head">
+        <div><span class="eyebrow">Penugasan Mandiri</span><h2>Tugas Santri</h2></div>
+        <button class="btn btn-outline btn-sm" onclick="switchView('home')">← Kembali</button>
+      </div>
+      <div class="grid-3" id="tasksWorkspace"></div>
+    </section>
+
+    <!-- VIEW 7: REFERENSI -->
+    <section id="view-referensi" class="view-section">
+      <div class="section-head">
+        <div><span class="eyebrow">Daftar Pustaka</span><h2>Referensi Akademik</h2></div>
+        <button class="btn btn-outline btn-sm" onclick="switchView('home')">← Kembali</button>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column; gap:0.75rem;">
+        <div class="subcard"><strong>1. Buku Siswa Bahasa Arab MTs Kelas VII</strong><p style="font-size:0.84rem; color:var(--text-muted);">Kementerian Agama Republik Indonesia (2020). Kurikulum Merdeka & KMA 183.</p></div>
+        <div class="subcard"><strong>2. Al-'Arabiyyah Baina Yadaik — Jilid 1</strong><p style="font-size:0.84rem; color:var(--text-muted);">Abdurrahman bin Ibrahim Al-Fauzan, dkk. (2014). Riyadh: Arabic For All.</p></div>
+        <div class="subcard"><strong>3. Kamus Al-Munawwir Arab-Indonesia</strong><p style="font-size:0.84rem; color:var(--text-muted);">Ahmad Warson Munawwir (1997). Surabaya: Pustaka Progressif.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PROFIL -->
+  <div class="modal-backdrop" id="profileModal" onclick="if(event.target===this) closeModal('profileModal')">
+    <div class="modal-box" style="max-width:460px;">
+      <h3 style="font-size:1.15rem; font-weight:800; color:var(--text-main); margin-bottom:0.75rem;">Profil Santri</h3>
+      <input type="text" id="profNameInput" class="form-input" placeholder="Nama Lengkap" style="margin-bottom:0.65rem;" />
+      <select id="profGradeInput" class="form-select" style="margin-bottom:1rem;">
+        <option value="Kelas VII-A">Kelas VII-A</option>
+        <option value="Kelas VII-B">Kelas VII-B</option>
+        <option value="Kelas VIII-A">Kelas VIII-A</option>
+      </select>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('profileModal')">Batal</button>
+        <button class="btn btn-primary btn-sm" onclick="saveProfile()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MODE GURU -->
+  <div class="modal-backdrop" id="teacherModal" onclick="if(event.target===this) closeModal('teacherModal')">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h3 style="font-size:1.2rem; font-weight:800; color:var(--text-main);">🛡️ Dasbor Mode Guru</h3>
+        <button class="btn btn-outline btn-xs" onclick="closeModal('teacherModal')">Tutup</button>
+      </div>
+      <div class="subcard" style="margin-bottom:0.95rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <span id="teacherSummaryLine" style="font-size:0.84rem; font-weight:700;">-</span>
+        <div style="display:flex; gap:0.4rem;">
+          <button class="btn btn-primary btn-xs" onclick="exportStudentCSV()">Unduh CSV (UTF-8 BOM)</button>
+          <button class="btn btn-rose btn-xs" onclick="resetAllData()">Reset Data</button>
+        </div>
+      </div>
+      <h4 style="font-size:0.92rem; font-weight:800; margin-bottom:0.45rem;">Penilaian Tugas Santri</h4>
+      <div id="teacherTasksGradingList" style="display:flex; flex-direction:column; gap:0.6rem; margin-bottom:1rem;"></div>
+      <h4 style="font-size:0.92rem; font-weight:800; margin-bottom:0.45rem;">Tambah Soal Evaluasi Kustom</h4>
+      <div class="subcard">
+        <input id="customQ" class="form-input" placeholder="Pertanyaan..." style="margin-bottom:0.45rem;" />
+        <div class="grid-2" style="margin-bottom:0.45rem;">
+          <input id="customO0" class="form-input ar" placeholder="Pilihan Benar (A)" />
+          <input id="customO1" class="form-input ar" placeholder="Pilihan B" />
+        </div>
+        <button class="btn btn-gold btn-xs" onclick="addCustomExamQuestion()">+ Tambah ke Bank Soal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div id="footerLogoHost" style="width:74px; height:74px; margin:0 auto 0.55rem;"></div>
+    <div class="ar" style="font-size:1.38rem; font-weight:700; color:#FDE68A;">تَعَلَّمِ الْعَرَبِيَّةَ بِالْمُتْعَةِ</div>
+    <p style="margin-top:0.2rem;">© 2026 Platform Pembelajaran Bahasa Arab Interaktif • Kelas VII MTs</p>
+  </footer>
+
+  <script>
+    // ========================================================================
+    // 1. MEDALI ROSET ISLAMI 12-SUDUT (INLINE SVG)
+    // ========================================================================
+    function getBrandEmblemSVG(size = 160) {
+      const uid = 'em_' + Math.random().toString(36).slice(2, 7);
+      const cx = 100, cy = 106, pts = 12, rOut = 84, rIn = 69;
+      let d = '';
+      for (let i = 0; i < pts * 2; i++) {
+        const ang = (i * Math.PI) / pts - Math.PI / 2;
+        const r = i % 2 === 0 ? rOut : rIn;
+        const x = (cx + r * Math.cos(ang)).toFixed(2);
+        const y = (cy + r * Math.sin(ang)).toFixed(2);
+        d += (i === 0 ? `M${x},${y}` : ` L${x},${y}`);
+      }
+      d += ' Z';
+      return `
+        <svg class="brand-mark-svg" width="${size}" height="${size}" viewBox="0 0 200 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ta'allam al-Arabiyyah bil Mut'ah">
+          <defs>
+            <linearGradient id="${uid}_em" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#059669"/>
+              <stop offset="55%" stop-color="#0F5132"/>
+              <stop offset="100%" stop-color="#042F2E"/>
+            </linearGradient>
+            <linearGradient id="${uid}_gd" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE047"/>
+              <stop offset="50%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+          </defs>
+          <line x1="100" y1="4" x2="100" y2="18" stroke="url(#${uid}_gd)" stroke-width="2.5"/>
+          <path d="M93,22 C93,14 107,14 107,22 L105,31 L95,31 Z" fill="url(#${uid}_gd)"/>
+          <circle cx="100" cy="24" r="3" fill="#FEF9C3"/>
+          <path d="${d}" fill="url(#${uid}_em)" stroke="url(#${uid}_gd)" stroke-width="4.5" stroke-linejoin="round"/>
+          <circle cx="100" cy="106" r="59" fill="none" stroke="url(#${uid}_gd)" stroke-width="2" stroke-dasharray="5 3" opacity="0.85"/>
+          <circle cx="100" cy="106" r="52" fill="#0F5132" stroke="url(#${uid}_gd)" stroke-width="1.5"/>
+          <path d="M62,74 L64,79 L69,81 L64,83 L62,88 L60,83 L55,81 L60,79 Z" fill="#FDE047"/>
+          <path d="M138,76 L139.5,80 L143.5,81.5 L139.5,83 L138,87 L136.5,83 L132.5,81.5 L136.5,80 Z" fill="#FDE68A"/>
+          <circle cx="72" cy="64" r="1.8" fill="#FEF08A"/>
+          <circle cx="130" cy="62" r="2" fill="#FEF08A"/>
+          <g transform="translate(115, 62) rotate(12)">
+            <polygon points="0,7 17,0 34,7 17,14" fill="url(#${uid}_gd)" stroke="#78350F" stroke-width="0.8"/>
+            <path d="M7,10 L7,17 C12,21 22,21 27,17 L27,10" fill="#B45309"/>
+            <line x1="30" y1="9" x2="30" y2="20" stroke="#FDE047" stroke-width="1.8"/>
+            <circle cx="30" cy="21" r="2" fill="#FDE047"/>
+          </g>
+          <g transform="translate(56, 108)">
+            <path d="M0,12 Q22,2 44,12 Q66,2 88,12 L88,36 Q66,26 44,36 Q22,26 0,36 Z" fill="#D4AF37"/>
+            <path d="M4,8 Q24,0 44,10 L44,31 Q24,22 4,30 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+            <path d="M84,8 Q64,0 44,10 L44,31 Q64,22 84,30 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+            <line x1="12" y1="15" x2="36" y2="18" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="12" y1="22" x2="34" y2="25" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="76" y1="15" x2="52" y2="18" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="76" y1="22" x2="54" y2="25" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+          <text x="100" y="128" text-anchor="middle" font-family="Amiri, Noto Naskh Arabic, serif" font-size="88" font-weight="700" fill="url(#${uid}_gd)" stroke="#451A03" stroke-width="1.4">ع</text>
+          <g transform="translate(116, 136) rotate(-18)">
+            <rect x="0" y="4" width="38" height="14" rx="4" fill="#FEF3C7" stroke="#92400E" stroke-width="1.2"/>
+            <ellipse cx="0" cy="11" rx="3.5" ry="7" fill="#D4AF37" stroke="#78350F" stroke-width="1"/>
+            <ellipse cx="38" cy="11" rx="3.5" ry="7" fill="#FDE68A" stroke="#78350F" stroke-width="1"/>
+            <rect x="16" y="4" width="5" height="14" fill="#DC2626"/>
+          </g>
+          <text x="100" y="176" text-anchor="middle" font-family="Noto Naskh Arabic, Amiri, serif" font-size="13.5" font-weight="700" fill="#FDE68A">تَعَلَّمِ الْعَرَبِيَّةَ بِالْمُتْعَةِ</text>
+        </svg>
+      `;
+    }
+
+    // ========================================================================
+    // 2. ILUSTRASI VEKTOR SVG FOKUS 1 OBJEK TUNGGAL
+    // ========================================================================
+    function getSingleObjectSVG(key) {
+      const wrap = (bg, inner, label = '') => `
+        <div class="single-obj-frame" style="background:${bg};">
+          <svg viewBox="0 0 240 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
+            ${inner}
+          </svg>
+        </div>
+      `;
+      switch (key) {
+        case 'bab':
+          return wrap('#FFF8EC', `<ellipse cx="120" cy="154" rx="48" ry="7" fill="#0F172A" opacity="0.14"/><rect x="76" y="18" width="88" height="134" rx="5" fill="#5C341A"/><rect x="82" y="24" width="76" height="128" rx="3" fill="#8B5A2B"/><rect x="92" y="34" width="56" height="44" rx="4" fill="#6F421D" stroke="#A67442" stroke-width="2"/><rect x="92" y="90" width="56" height="48" rx="4" fill="#6F421D" stroke="#A67442" stroke-width="2"/><rect x="80" y="38" width="6" height="14" rx="1" fill="#475569"/><rect x="80" y="114" width="6" height="14" rx="1" fill="#475569"/><circle cx="145" cy="86" r="6" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/><circle cx="143" cy="84" r="2" fill="#FEF3C7"/>`, 'Pintu (Bab)');
+        case 'nafidzah':
+          return wrap('#F0F9FF', `<ellipse cx="120" cy="152" rx="64" ry="7" fill="#0F172A" opacity="0.1"/><rect x="58" y="24" width="124" height="118" rx="6" fill="#78350F"/><rect x="66" y="32" width="108" height="102" rx="3" fill="#7DD3FC"/><path d="M80 62 Q92 48 106 58 Q118 50 130 62 Z" fill="#FFFFFF" opacity="0.88"/><path d="M126 98 Q138 86 152 94 Q162 88 170 98 Z" fill="#FFFFFF" opacity="0.78"/><rect x="117" y="32" width="6" height="102" fill="#92400E"/><rect x="66" y="80" width="108" height="6" fill="#92400E"/><polygon points="58,24 38,32 38,134 58,142" fill="#B45309"/><polygon points="182,24 202,32 202,134 182,142" fill="#B45309"/><rect x="112" y="86" width="4" height="14" rx="2" fill="#FDE047"/><rect x="124" y="86" width="4" height="14" rx="2" fill="#FDE047"/>`, 'Jendela (Nafidzah)');
+        case 'kitab':
+          return wrap('#F0FDF4', `<ellipse cx="120" cy="144" rx="72" ry="9" fill="#0F172A" opacity="0.12"/><path d="M44 48 Q82 38 120 52 Q158 38 196 48 L196 132 Q158 122 120 138 Q82 122 44 132 Z" fill="#047857"/><path d="M52 42 Q86 34 120 48 L120 128 Q86 114 52 122 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><path d="M188 42 Q154 34 120 48 L120 128 Q154 114 188 122 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><line x1="64" y1="62" x2="108" y2="68" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="64" y1="78" x2="108" y2="84" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="176" y1="62" x2="132" y2="68" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><line x1="176" y1="78" x2="132" y2="84" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>`, 'Buku (Kitab)');
+        case 'qalam':
+          return wrap('#FFFBEB', `<ellipse cx="120" cy="146" rx="52" ry="7" fill="#0F172A" opacity="0.1"/><g transform="rotate(-38 120 85)"><rect x="48" y="75" width="118" height="18" rx="9" fill="#1E3A8A"/><rect x="128" y="75" width="14" height="18" fill="#F59E0B"/><polygon points="166,75 198,84 166,93" fill="#FDE68A" stroke="#92400E" stroke-width="1"/><polygon points="190,82 198,84 190,86" fill="#0F172A"/><rect x="64" y="70" width="38" height="5" rx="2.5" fill="#FBBF24"/></g>`, 'Pena (Qalam)');
+        case 'haqibah':
+          return wrap('#EFF6FF', `<ellipse cx="120" cy="150" rx="50" ry="8" fill="#0F172A" opacity="0.12"/><path d="M100 38 C100 18 140 18 140 38" fill="none" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/><rect x="72" y="38" width="96" height="106" rx="24" fill="#2563EB"/><path d="M72 78 C96 92 144 92 168 78 L168 58 C168 44 156 38 144 38 L96 38 C84 38 72 44 72 58 Z" fill="#1D4ED8"/><rect x="86" y="96" width="68" height="36" rx="10" fill="#60A5FA"/><rect x="114" y="84" width="12" height="18" rx="4" fill="#F59E0B"/>`, 'Tas Sekolah (Haqibah)');
+        case 'sabburah':
+          return wrap('#F0FDF4', `<ellipse cx="120" cy="148" rx="76" ry="7" fill="#0F172A" opacity="0.1"/><rect x="38" y="30" width="164" height="104" rx="8" fill="#92400E"/><rect x="48" y="40" width="144" height="84" rx="4" fill="#065F46"/><rect x="34" y="130" width="172" height="10" rx="3" fill="#78350F"/><rect x="148" y="122" width="28" height="9" rx="2" fill="#F59E0B"/><rect x="148" y="127" width="28" height="4" fill="#1E293B"/><text x="120" y="90" text-anchor="middle" fill="#D1FAE5" font-family="Noto Naskh Arabic, serif" font-size="24">أ ب ت</text>`, 'Papan Tulis (Sabburah)');
+        case 'kursiy':
+          return wrap('#FFF7ED', `<ellipse cx="120" cy="152" rx="44" ry="7" fill="#0F172A" opacity="0.12"/><rect x="86" y="26" width="68" height="58" rx="6" fill="#92400E"/><rect x="94" y="34" width="52" height="14" rx="3" fill="#B45309"/><rect x="94" y="54" width="52" height="14" rx="3" fill="#B45309"/><rect x="78" y="84" width="84" height="14" rx="5" fill="#78350F"/><rect x="84" y="98" width="10" height="50" rx="3" fill="#78350F"/><rect x="146" y="98" width="10" height="50" rx="3" fill="#78350F"/><rect x="94" y="124" width="52" height="6" fill="#92400E"/>`, 'Kursi (Kursiy)');
+        case 'mishbah':
+          return wrap('#FFFBEB', `<ellipse cx="120" cy="150" rx="40" ry="7" fill="#0F172A" opacity="0.1"/><polygon points="86,78 154,78 176,132 64,132" fill="#FEF08A" opacity="0.5"/><path d="M90 34 L150 34 L164 78 L76 78 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/><rect x="115" y="78" width="10" height="58" fill="#475569"/><rect x="90" y="134" width="60" height="12" rx="6" fill="#1E293B"/>`, 'Lampu (Mishbah)');
+        case 'saah':
+          return wrap('#F8FAFC', `<ellipse cx="120" cy="152" rx="46" ry="7" fill="#0F172A" opacity="0.1"/><circle cx="120" cy="84" r="56" fill="#1E293B"/><circle cx="120" cy="84" r="48" fill="#FFFFFF"/><line x1="120" y1="84" x2="120" y2="54" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/><line x1="120" y1="84" x2="144" y2="92" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/><circle cx="120" cy="84" r="5" fill="#DC2626"/>`, 'Jam Dinding (Saah)');
+        case 'madrasah':
+          return wrap('#ECFDF5', `<ellipse cx="120" cy="150" rx="76" ry="7" fill="#0F172A" opacity="0.12"/><polygon points="120,24 52,62 188,62" fill="#047857"/><rect x="60" y="62" width="120" height="84" fill="#FFFFFF" stroke="#065F46" stroke-width="2"/><rect x="108" y="102" width="24" height="44" rx="3" fill="#92400E"/><rect x="74" y="76" width="22" height="22" rx="3" fill="#7DD3FC" stroke="#047857" stroke-width="1.5"/><rect x="144" y="76" width="22" height="22" rx="3" fill="#7DD3FC" stroke="#047857" stroke-width="1.5"/>`, 'Sekolah (Madrasah)');
+        case 'masjid':
+          return wrap('#F0FDF4', `<ellipse cx="120" cy="150" rx="72" ry="7" fill="#0F172A" opacity="0.12"/><path d="M74 78 C74 36 166 36 166 78 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/><line x1="120" y1="18" x2="120" y2="38" stroke="#B45309" stroke-width="3"/><circle cx="120" cy="16" r="5" fill="#FDE047"/><rect x="62" y="78" width="116" height="68" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><path d="M104 146 L104 112 C104 98 136 98 136 112 L136 146 Z" fill="#047857"/>`, 'Masjid');
+        case 'bait':
+          return wrap('#FFF7ED', `<ellipse cx="120" cy="150" rx="68" ry="7" fill="#0F172A" opacity="0.12"/><polygon points="120,26 54,76 186,76" fill="#DC2626"/><rect x="68" y="76" width="104" height="70" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><rect x="108" y="102" width="24" height="44" rx="3" fill="#78350F"/><rect x="78" y="92" width="20" height="20" rx="3" fill="#7DD3FC" stroke="#0284C7" stroke-width="1.5"/><rect x="142" y="92" width="20" height="20" rx="3" fill="#7DD3FC" stroke="#0284C7" stroke-width="1.5"/>`, 'Rumah (Bait)');
+        case 'ab':
+          return wrap('#EFF6FF', `<ellipse cx="120" cy="152" rx="46" ry="7" fill="#0F172A" opacity="0.1"/><path d="M72 150 C72 114 168 114 168 150 Z" fill="#1E3A8A"/><circle cx="120" cy="76" r="30" fill="#FCD34D"/><path d="M90 66 C90 42 150 42 150 66 Z" fill="#0F172A"/><circle cx="110" cy="76" r="3" fill="#0F172A"/><circle cx="130" cy="76" r="3" fill="#0F172A"/><path d="M110 90 Q120 98 130 90" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>`, 'Ayah (Ab)');
+        case 'umm':
+          return wrap('#FDF2F8', `<ellipse cx="120" cy="152" rx="46" ry="7" fill="#0F172A" opacity="0.1"/><path d="M68 150 C68 62 172 62 172 150 Z" fill="#BE185D"/><circle cx="120" cy="78" r="28" fill="#FDE68A"/><circle cx="110" cy="78" r="3" fill="#0F172A"/><circle cx="130" cy="78" r="3" fill="#0F172A"/><path d="M112 92 Q120 99 128 92" fill="none" stroke="#9D174D" stroke-width="2.5" stroke-linecap="round"/>`, 'Ibu (Umm)');
+        case 'akh':
+          return wrap('#F0F9FF', `<ellipse cx="120" cy="152" rx="42" ry="7" fill="#0F172A" opacity="0.1"/><path d="M78 150 C78 118 162 118 162 150 Z" fill="#0284C7"/><circle cx="120" cy="80" r="27" fill="#FCD34D"/><path d="M94 72 C96 50 144 50 146 72 Z" fill="#1E293B"/><circle cx="111" cy="80" r="3" fill="#0F172A"/><circle cx="129" cy="80" r="3" fill="#0F172A"/><path d="M112 92 Q120 98 128 92" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>`, 'Saudara (Akh)');
+        case 'ustadz':
+          return wrap('#ECFDF5', `<ellipse cx="120" cy="152" rx="48" ry="7" fill="#0F172A" opacity="0.1"/><path d="M72 150 C72 114 168 114 168 150 Z" fill="#047857"/><circle cx="120" cy="76" r="29" fill="#FCD34D"/><rect x="94" y="42" width="52" height="18" rx="6" fill="#0F172A"/><circle cx="110" cy="76" r="3" fill="#0F172A"/><circle cx="130" cy="76" r="3" fill="#0F172A"/><path d="M110 91 Q120 98 130 91" fill="none" stroke="#064E3B" stroke-width="2.5" stroke-linecap="round"/>`, 'Guru (Ustadz)');
+        case 'thalib':
+          return wrap('#F0FDF4', `<ellipse cx="120" cy="152" rx="42" ry="7" fill="#0F172A" opacity="0.1"/><path d="M78 150 C78 116 162 116 162 150 Z" fill="#FFFFFF" stroke="#059669" stroke-width="3"/><circle cx="120" cy="78" r="27" fill="#FDE68A"/><rect x="96" y="46" width="48" height="14" rx="5" fill="#1E293B"/><circle cx="111" cy="78" r="3" fill="#0F172A"/><circle cx="129" cy="78" r="3" fill="#0F172A"/><path d="M112 90 Q120 96 128 90" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>`, 'Siswa (Thalib)');
+        case 'miftah':
+          return wrap('#FFFBEB', `<ellipse cx="120" cy="144" rx="58" ry="7" fill="#0F172A" opacity="0.1"/><g transform="rotate(-12 120 85)"><circle cx="80" cy="85" r="28" fill="#F59E0B" stroke="#B45309" stroke-width="3"/><circle cx="80" cy="85" r="11" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/><rect x="106" y="79" width="76" height="12" rx="5" fill="#F59E0B" stroke="#B45309" stroke-width="2"/><rect x="150" y="91" width="10" height="18" rx="2" fill="#D97706"/><rect x="166" y="91" width="10" height="24" rx="2" fill="#D97706"/></g>`, 'Kunci (Miftah)');
+        case 'maktab':
+        default:
+          return wrap('#FFF7ED', `<ellipse cx="120" cy="150" rx="74" ry="7" fill="#0F172A" opacity="0.12"/><rect x="44" y="64" width="152" height="16" rx="4" fill="#92400E"/><rect x="52" y="80" width="12" height="66" rx="3" fill="#78350F"/><rect x="176" y="80" width="12" height="66" rx="3" fill="#78350F"/><rect x="132" y="80" width="44" height="34" rx="2" fill="#B45309" stroke="#78350F" stroke-width="1.5"/><circle cx="154" cy="97" r="3.5" fill="#FDE047"/>`, 'Meja Belajar (Maktab)');
+      }
+    }
+
+    // ========================================================================
+    // 3. BANK KOSAKATA (19 MUFRADAT) & 4 BAB MATERI
+    // ========================================================================
+    const MUFRADAT_BANK = [
+      { key: 'bab', ar: 'بَابٌ', id: 'Pintu', theme: 'Rumah', ex: 'اِفْتَحِ الْبَابَ مِنْ فَضْلِكَ' },
+      { key: 'nafidzah', ar: 'نَافِذَةٌ', id: 'Jendela', theme: 'Rumah', ex: 'النَّافِذَةُ مَفْتُوحَةٌ' },
+      { key: 'miftah', ar: 'مِفْتَاحٌ', id: 'Kunci', theme: 'Rumah', ex: 'هٰذَا مِفْتَاحُ الْبَابِ' },
+      { key: 'bait', ar: 'بَيْتٌ', id: 'Rumah', theme: 'Rumah', ex: 'بَيْتِي قَرِيبٌ مِنَ الْمَسْجِدِ' },
+      { key: 'saah', ar: 'سَاعَةٌ', id: 'Jam Dinding', theme: 'Rumah', ex: 'السَّاعَةُ عَلَى الْجِدَارِ' },
+      { key: 'mishbah', ar: 'مِصْبَاحٌ', id: 'Lampu', theme: 'Rumah', ex: 'الْمِصْبَاحُ مُضِيءٌ' },
+      { key: 'kitab', ar: 'كِتَابٌ', id: 'Buku', theme: 'Sekolah', ex: 'هٰذَا كِتَابٌ جَدِيدٌ' },
+      { key: 'qalam', ar: 'قَلَمٌ', id: 'Pena / Pulpen', theme: 'Sekolah', ex: 'أَكْتُبُ الدَّرْسَ بِالْقَلَمِ' },
+      { key: 'haqibah', ar: 'حَقِيبَةٌ', id: 'Tas Sekolah', theme: 'Sekolah', ex: 'الْكِتَابُ فِي الْحَقِيبَةِ' },
+      { key: 'sabburah', ar: 'سَبُّورَةٌ', id: 'Papan Tulis', theme: 'Sekolah', ex: 'السَّبُّورَةُ أَمَامَ الْفَصْلِ' },
+      { key: 'kursiy', ar: 'كُرْسِيٌّ', id: 'Kursi', theme: 'Sekolah', ex: 'هٰذَا كُرْسِيٌّ جَمِيلٌ' },
+      { key: 'maktab', ar: 'مَكْتَبٌ', id: 'Meja Belajar', theme: 'Sekolah', ex: 'الْكِتَابُ عَلَى الْمَكْتَبِ' },
+      { key: 'madrasah', ar: 'مَدْرَسَةٌ', id: 'Sekolah', theme: 'Sekolah', ex: 'أَذْهَبُ إِلَى الْمَدْرَسَةِ صَبَاحًا' },
+      { key: 'masjid', ar: 'مَسْجِدٌ', id: 'Masjid', theme: 'Sekolah', ex: 'أُصَلِّي فِي الْمَسْجِدِ' },
+      { key: 'ab', ar: 'أَبٌ', id: 'Ayah', theme: 'Keluarga', ex: 'أَبِي مُدَرِّسٌ' },
+      { key: 'umm', ar: 'أُمٌّ', id: 'Ibu', theme: 'Keluarga', ex: 'هٰذِهِ أُمِّي' },
+      { key: 'akh', ar: 'أَخٌ', id: 'Saudara Laki-laki', theme: 'Keluarga', ex: 'هٰذَا أَخِي' },
+      { key: 'ustadz', ar: 'أُسْتَاذٌ', id: 'Guru / Ustadz', theme: 'Perkenalan', ex: 'هٰذَا أُسْتَاذِي' },
+      { key: 'thalib', ar: 'طَالِبٌ', id: 'Siswa', theme: 'Perkenalan', ex: 'أَنَا طَالِبٌ نَشِيطٌ' }
+    ];
+
+    const CHAPTERS = {
+      1: { id: 1, key: 'thalib', arTitle: 'التَّعَارُفُ', idTitle: "Bab 1: At-Ta'aruf (Perkenalan)", desc: 'Salam sapaan, nama, dan perkenalan diri.', dialog: [{ sp: 'Ahmad', ar: 'السَّلَامُ عَلَيْكُمْ، مَا اسْمُكَ؟', id: "Assalamu'alaikum, siapa namamu?" }, { sp: 'Zaid', ar: 'وَعَلَيْكُمُ السَّلَامُ، اِسْمِي زَيْدٌ.', id: "Wa'alaikumussalam, namaku Zaid." }], qiraah: 'هٰذَا أُسْتَاذِي وَأَنَا طَالِبٌ نَشِيطٌ.', trans: 'Ini guruku dan saya siswa yang rajin.', rule: 'هٰذَا untuk laki-laki (mudzakkar), هٰذِهِ untuk perempuan (muannats).' },
+      2: { id: 2, key: 'bait', arTitle: 'الْأُسْرَةُ وَالْبَيْتُ', idTitle: 'Bab 2: Keluarga & Rumah', desc: 'Anggota keluarga inti dan bagian rumah.', dialog: [{ sp: 'Umar', ar: 'هٰذَا أَبِي وَهٰذِهِ أُمِّي.', id: 'Ini ayahku dan ini ibuku.' }, { sp: 'Hasan', ar: 'اِفْتَحِ الْبَابَ مِنْ فَضْلِكَ.', id: 'Tolong buka pintu.' }], qiraah: 'بَيْتِي جَمِيلٌ. فِيهِ بَابٌ وَنَافِذَةٌ وَسَاعَةٌ.', trans: 'Rumahku indah. Di dalamnya ada pintu, jendela, dan jam.', rule: 'Mubtada & Khabar harus selaras jenis (mudzakkar/muannats).' },
+      3: { id: 3, key: 'madrasah', arTitle: 'الْمَدْرَسَةُ وَالْفَصْلُ', idTitle: 'Bab 3: Sekolah & Kelas', desc: 'Peralatan belajar di ruang kelas.', dialog: [{ sp: 'Ustadz', ar: 'اُنْظُرْ إِلَى السَّبُّورَةِ.', id: 'Lihatlah ke papan tulis.' }, { sp: 'Fatimah', ar: 'عَلَى الْمَكْتَبِ كِتَابٌ وَقَلَمٌ.', id: 'Di atas meja ada buku dan pena.' }], qiraah: 'الْكِتَابُ عَلَى الْمَكْتَبِ وَالْقَلَمُ فِي الْحَقِيبَةِ.', trans: 'Buku di atas meja dan pena di dalam tas.', rule: 'Setelah huruf jar (فِي / عَلَى) isim berharakat kasrah.' },
+      4: { id: 4, key: 'masjid', arTitle: 'الْأَنْشِطَةُ الْيَوْمِيَّةُ', idTitle: 'Bab 4: Aktivitas Harian', desc: 'Kegiatan belajar dan beribadah setiap hari.', dialog: [{ sp: 'Salman', ar: 'أَذْهَبُ إِلَى الْمَسْجِدِ صَبَاحًا.', id: 'Saya pergi ke masjid di pagi hari.' }, { sp: 'Ali', ar: 'أَقْرَأُ الْكِتَابَ كُلَّ يَوْمٍ.', id: 'Saya membaca buku setiap hari.' }], qiraah: 'أَسْتَيْقِظُ بَاكِرًا ثُمَّ أَقْرَأُ وَأَكْتُبُ الدَّرْسَ.', trans: 'Saya bangun pagi lalu membaca dan menulis pelajaran.', rule: "Jumlah Fi'liyah diawali kata kerja (fi'il)." }
+    };
+
+    // ========================================================================
+    // 4. STATE MANAGEMENT & LOCAL STORAGE (STORAGE GUARD)
+    // ========================================================================
+    const STORAGE_KEY = 'taallam_arabiyah_clean_storage';
+    const DEFAULT_STATE = {
+      theme: 'andalusia',
+      profile: { name: 'Santri MTs', grade: 'Kelas VII-A' },
+      xp: 150, streak: 1, activeBab: 1, activeStep: 'istima',
+      completedSteps: [], memorizedWords: [], kitabahDrafts: {},
+      tasksData: {
+        t1: { draft: '', submitted: false, grade: null, feedback: '' },
+        t2: { draft: '', submitted: false, grade: null, feedback: '' },
+        t3: { draft: '', submitted: false, grade: null, feedback: '' }
+      },
+      examBestScore: null, customQuestions: [],
+      forumPosts: [
+        { id: 1, author: 'Ustadz Pengampu', topic: "Bab 1: At-Ta'aruf", ar: 'أَهْلًا وَسَهْلًا بِكُمْ!', text: 'Selamat datang di forum kelas! Coba perkenalkan diri kalian dalam Bahasa Arab.', time: 'Hari ini', likes: 3 }
+      ]
+    };
+
+    let appState = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw) } : JSON.parse(JSON.stringify(DEFAULT_STATE));
+      } catch (e) { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+    })();
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} }
+    function resetAllData() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      closeModal('teacherModal'); updateAllUI(); showToast('Data berhasil direset!');
+    }
+    function showToast(msg) {
+      const w = document.getElementById('toastWrap');
+      const d = document.createElement('div'); d.className = 'toast-item'; d.textContent = msg;
+      w.appendChild(d); setTimeout(() => d.remove(), 2800);
+    }
+    function addXP(pts, reason) {
+      appState.xp += pts; saveState(); updateAllUI(); showToast(`+${pts} XP • ${reason}`);
+    }
+
+    // ========================================================================
+    // 5. AUDIO PELAFALAN (1.0x / 0.75x + WEB AUDIO CHIME FALLBACK)
+    // ========================================================================
+    let speechSpeed = 0.95, hideHarakat = false, hideTranslation = false;
+    function formatArabic(t) { return hideHarakat ? t.replace(/[\u064B-\u065F\u0670]/g, '') : t; }
+    function setAudioSpeed(r) {
+      speechSpeed = r;
+      document.getElementById('btnSpeedNormal').className = r > 0.8 ? 'btn btn-xs btn-primary' : 'btn btn-xs btn-outline';
+      document.getElementById('btnSpeedSlow').className = r <= 0.8 ? 'btn btn-xs btn-primary' : 'btn btn-xs btn-outline';
+      showToast(`Audio: ${r <= 0.8 ? 'Lambat (0.75x)' : 'Normal (1.0x)'}`);
+    }
+    function toggleHarakat() { hideHarakat = !hideHarakat; renderMateriView(); }
+    function toggleTranslation() { hideTranslation = !hideTranslation; renderMateriView(); }
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.3);
+      } catch (e) {}
+    }
+    function speakArabic(text) {
+      const b = document.getElementById('audioVisualBanner');
+      if (b) { b.classList.add('active'); document.getElementById('audioVisualText').textContent = `🔊 Melafalkan (${speechSpeed <= 0.8 ? '0.75x' : '1.0x'}): ${text}`; }
+      const done = () => { if (b) b.classList.remove('active'); };
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text); u.lang = 'ar-SA'; u.rate = speechSpeed;
+          u.onend = done; u.onerror = () => { playChime(); done(); };
+          window.speechSynthesis.speak(u); setTimeout(done, 2500); return;
+        }
+      } catch (e) {}
+      playChime(); done();
+    }
+
+    // ========================================================================
+    // 6. NAVIGASI, TEMA & DASHBOARD
+    // ========================================================================
+    function setTheme(t) { appState.theme = t; document.documentElement.setAttribute('data-theme', t); saveState(); }
+    function switchView(v) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('view-' + v).classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      document.getElementById('navMenu').classList.remove('open');
+      if (v === 'materi') renderMateriView();
+      if (v === 'latihan') { selectMiniGame(currentMiniGame); initXRLab(); }
+      if (v === 'diskusi') renderForumFeed();
+      if (v === 'evaluasi') renderExamIntro();
+      if (v === 'tugas') renderTasksView();
+      updateAllUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openModal(id) {
+      if (id === 'profileModal') {
+        document.getElementById('profNameInput').value = appState.profile.name;
+        document.getElementById('profGradeInput').value = appState.profile.grade;
+      }
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function saveProfile() {
+      appState.profile = { name: document.getElementById('profNameInput').value.trim() || 'Santri MTs', grade: document.getElementById('profGradeInput').value };
+      saveState(); closeModal('profileModal'); updateAllUI(); showToast('Profil disimpan');
+    }
+    function stepPct(step) {
+      const done = [1,2,3,4].filter(b => appState.completedSteps.includes(`b${b}_${step}`)).length;
+      return Math.round((done / 4) * 100);
+    }
+    function updateAllUI() {
+      document.getElementById('headerStudentText').textContent = `${appState.profile.name} • ${appState.profile.grade.replace('Kelas ', '')}`;
+      document.getElementById('heroXpBadge').textContent = `${appState.xp} XP`;
+      document.getElementById('heroRankBadge').textContent = appState.xp >= 500 ? 'Pangkat: Bintang Arab' : appState.xp >= 250 ? 'Pangkat: Santri Hebat' : 'Pangkat: Pemula Ceria';
+      document.getElementById('heroStreakText').textContent = `${appState.streak} Hari`;
+      document.getElementById('statStepsDone').textContent = `${appState.completedSteps.length} / 28`;
+      document.getElementById('statMemWords').textContent = `${appState.memorizedWords.length} / ${MUFRADAT_BANK.length}`;
+      document.getElementById('statTotalXp').textContent = `${appState.xp} XP`;
+      document.getElementById('statExamScore').textContent = appState.examBestScore !== null ? `${appState.examBestScore}/100` : 'Belum';
+
+      const maharah = [['istima',"Istima' (Menyimak)"], ['kalam','Kalam (Berbicara)'], ['qiraah',"Qira'ah (Membaca)"], ['kitabah','Kitabah (Menulis)']];
+      document.getElementById('homeMaharahBars').innerHTML = maharah.map(([k, lbl]) => {
+        const p = stepPct(k);
+        return `<div><div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;"><span>${lbl}</span><span style="color:var(--primary);">${p}%</span></div><div class="prog-track"><div class="prog-fill" style="width:${p}%"></div></div></div>`;
+      }).join('');
+
+      const anashir = [['ashwat','Ashwat (Bunyi Huruf)'], ['mufradat','Mufradat (Kosakata)'], ['tarakib','Tarakib (Tata Bahasa)']];
+      document.getElementById('homeAnashirBars').innerHTML = anashir.map(([k, lbl]) => {
+        const p = k === 'mufradat' ? Math.round((appState.memorizedWords.length / MUFRADAT_BANK.length) * 100) : stepPct(k);
+        return `<div><div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;"><span>${lbl}</span><span style="color:var(--primary);">${p}%</span></div><div class="prog-track"><div class="prog-fill" style="width:${p}%"></div></div></div>`;
+      }).join('');
+
+      document.getElementById('homeChaptersGrid').innerHTML = Object.values(CHAPTERS).map(c => `
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="height:120px;margin-bottom:0.7rem;">${getSingleObjectSVG(c.key)}</div>
+            <div class="ar" style="font-size:1.45rem;font-weight:700;color:var(--primary);">${c.arTitle}</div>
+            <h3 style="font-size:0.98rem;font-weight:800;color:var(--text-main);">${c.idTitle}</h3>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.8rem;">${c.desc}</p>
+          </div>
+          <button class="btn btn-primary btn-sm" style="width:100%;" onclick="openChapterStep(${c.id}, 'istima')">Buka Bab ${c.id} →</button>
+        </div>
+      `).join('');
+
+      document.getElementById('homeSingleObjectGallery').innerHTML = MUFRADAT_BANK.slice(0, 12).map(it => `
+        <div class="obj-gallery-card" onclick="speakArabic('${it.ar}')">
+          <div style="height:112px;margin-bottom:0.5rem;">${getSingleObjectSVG(it.key)}</div>
+          <div class="ar" style="font-size:1.5rem;font-weight:700;color:var(--primary);line-height:1.3;">${it.ar}</div>
+          <div style="font-size:0.86rem;font-weight:800;color:var(--text-main);">${it.id}</div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ========================================================================
+    // 7. MATERI 4 BAB (7 LANGKAH + PENCARIAN & FILTER MUFRADAT)
+    // ========================================================================
+    let kamusSearch = '', kamusOnlyUnmem = false;
+    function openChapterStep(babId, stepKey) { appState.activeBab = babId; appState.activeStep = stepKey; saveState(); switchView('materi'); }
+    function selectStep(stepKey) { appState.activeStep = stepKey; saveState(); renderMateriView(); }
+    function markStepDone(babId, stepKey) {
+      const k = `b${babId}_${stepKey}`;
+      if (!appState.completedSteps.includes(k)) { appState.completedSteps.push(k); addXP(20, `Selesai Bab ${babId} (${stepKey})`); }
+      renderMateriView();
+    }
+
+    function renderMateriView() {
+      const bab = CHAPTERS[appState.activeBab] || CHAPTERS[1];
+      const step = appState.activeStep || 'istima';
+      document.getElementById('materiChapterTitle').textContent = bab.idTitle;
+      document.getElementById('materiBabSelector').innerHTML = Object.values(CHAPTERS).map(c => `<button class="tab-chip ${c.id === bab.id ? 'active' : ''}" onclick="openChapterStep(${c.id}, '${step}')">Bab ${c.id}: ${c.arTitle}</button>`).join('');
+      document.querySelectorAll('#stepTabsBar .tab-chip').forEach(b => b.classList.toggle('active', b.dataset.step === step));
+
+      const ws = document.getElementById('lessonWorkspace');
+      let html = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.7rem;margin-bottom:1.1rem;padding-bottom:0.8rem;border-bottom:1px solid var(--border-neutral);">
+          <div style="display:flex;align-items:center;gap:0.7rem;">
+            <div style="width:76px;height:58px;">${getSingleObjectSVG(bab.key)}</div>
+            <div><span class="eyebrow">Langkah ${step.toUpperCase()}</span><h3 style="font-size:1.18rem;font-weight:800;color:var(--text-main);">${bab.idTitle}</h3></div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="markStepDone(${bab.id}, '${step}')">Tandai Selesai (+20 XP)</button>
+        </div>
+      `;
+
+      if (step === 'istima') {
+        html += bab.dialog.map((d, i) => `
+          <div class="dialogue-box ${i % 2 ? 'alt' : ''}">
+            <div style="display:flex;justify-content:space-between;"><strong>${d.sp}</strong><button class="btn btn-outline btn-xs" onclick="speakArabic('${d.ar}')">🔊 Dengar</button></div>
+            <div class="ar" style="font-size:1.55rem;font-weight:700;color:var(--text-main);">${formatArabic(d.ar)}</div>
+            ${!hideTranslation ? `<div style="font-size:0.84rem;color:var(--text-muted);">"${d.id}"</div>` : ''}
+          </div>
+        `).join('');
+      } else if (step === 'kalam') {
+        html += `<div class="subcard"><p style="margin-bottom:0.6rem;">Dengarkan lalu rekam suara latihanmu dengan lantang:</p><div class="ar" style="font-size:1.6rem;font-weight:700;color:var(--primary);margin-bottom:0.7rem;">${formatArabic(bab.dialog[0].ar)}</div><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><button class="btn btn-primary btn-sm" onclick="speakArabic('${bab.dialog[0].ar}')">🔊 Putar Contoh Suara</button><button class="btn btn-outline btn-sm" onclick="showToast('Rekam latihan suara siap digunakan!')">🎤 Rekam Latihan</button></div></div>`;
+      } else if (step === 'qiraah') {
+        html += `<div class="subcard"><div class="ar" style="font-size:1.75rem;font-weight:700;color:var(--text-main);margin-bottom:0.55rem;">${formatArabic(bab.qiraah)}</div>${!hideTranslation ? `<p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.7rem;"><strong>Terjemahan:</strong> ${bab.trans}</p>` : ''}<button class="btn btn-primary btn-sm" onclick="speakArabic('${bab.qiraah}')">🔊 Baca Nyaring</button></div>`;
+      } else if (step === 'kitabah') {
+        const keys = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي','ة','َ','ِ','ُ','ْ'];
+        html += `<div class="subcard"><div class="arab-kbd">${keys.map(k => `<button type="button" class="kbd-key" onclick="document.getElementById('kInp').value+='${k}'">${k}</button>`).join('')}</div><input id="kInp" class="arabic-input" value="${appState.kitabahDrafts[bab.id] || ''}" oninput="appState.kitabahDrafts[${bab.id}]=this.value;saveState();" placeholder="اُكْتُبْ هُنَا..." /><button class="btn btn-gold btn-sm" onclick="addXP(15,'Latihan Menulis');showToast('Tulisan Arab tersimpan!')">Simpan Tulisan</button></div>`;
+      } else if (step === 'ashwat') {
+        html += `<div class="grid-4">${[['أَ','أِ','أُ'],['بَ','بِ','بُ'],['تَ','تِ','تُ'],['كَ','كِ','كُ'],['مَ','مِ','مُ'],['نَ','نِ','نُ'],['لَ','لِ','لُ'],['عَ','عِ','عُ']].map(g => `<div class="card" style="text-align:center;">${g.map(h => `<button class="btn btn-outline btn-xs ar" style="font-size:1.4rem;margin:2px;" onclick="speakArabic('${h}')">${h}</button>`).join('')}</div>`).join('')}</div>`;
+      } else if (step === 'mufradat') {
+        const filtered = MUFRADAT_BANK.filter(it => {
+          const matchQ = !kamusSearch || it.id.toLowerCase().includes(kamusSearch.toLowerCase()) || it.ar.includes(kamusSearch);
+          const matchM = !kamusOnlyUnmem || !appState.memorizedWords.includes(it.ar);
+          return matchQ && matchM;
+        });
+        html += `
+          <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:0.95rem;">
+            <input class="form-input" style="max-width:280px;" placeholder="Cari kosakata (Arab/Indonesia)..." value="${kamusSearch}" oninput="kamusSearch=this.value;renderMateriView();" />
+            <button class="btn btn-sm ${kamusOnlyUnmem ? 'btn-primary' : 'btn-outline'}" onclick="kamusOnlyUnmem=!kamusOnlyUnmem;renderMateriView();">${kamusOnlyUnmem ? '✓ Belum Hafal Saja' : 'Filter Belum Hafal'}</button>
+          </div>
+          <div class="flashcard-grid">
+            ${filtered.map(it => {
+              const isMem = appState.memorizedWords.includes(it.ar);
+              return `
+                <div class="flashcard ${isMem ? 'memorized' : ''}" onclick="this.classList.toggle('flipped')">
+                  <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                      <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:800;"><span style="color:var(--text-muted);">${it.theme}</span><span style="color:var(--primary);">${it.id}</span></div>
+                      <div style="height:122px;margin:0.3rem 0;">${getSingleObjectSVG(it.key)}</div>
+                      <div class="ar" style="font-size:1.7rem;font-weight:700;text-align:center;color:var(--text-main);line-height:1.35;">${formatArabic(it.ar)}</div>
+                      <div style="display:flex;justify-content:space-between;gap:0.35rem;" onclick="event.stopPropagation()">
+                        <button class="btn btn-primary btn-xs" onclick="speakArabic('${it.ar}')">🔊 Suara</button>
+                        <button class="btn ${isMem ? 'btn-gold' : 'btn-outline'} btn-xs" onclick="toggleMemorized('${it.ar}')">${isMem ? '✓ Hafal' : 'Hafal'}</button>
+                      </div>
+                    </div>
+                    <div class="flashcard-back">
+                      <span style="font-size:0.74rem;color:#FDE68A;">Arti & Contoh Kalimat</span>
+                      <div style="text-align:center;"><div style="font-size:1.3rem;font-weight:800;">${it.id}</div><div class="ar" style="font-size:1.3rem;color:#FDE047;">${formatArabic(it.ex)}</div></div>
+                      <span style="font-size:0.7rem;text-align:center;opacity:0.85;">Klik untuk balik ↻</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (step === 'tarakib') {
+        html += `<div class="subcard"><strong style="color:var(--text-main);">Kaidah Penting Bab ${bab.id}:</strong><p style="margin-top:0.3rem;font-size:0.9rem;">${bab.rule}</p></div>`;
+      }
+      ws.innerHTML = html;
+      lucide.createIcons();
+    }
+    function toggleMemorized(ar) {
+      const i = appState.memorizedWords.indexOf(ar);
+      if (i > -1) appState.memorizedWords.splice(i, 1);
+      else { appState.memorizedWords.push(ar); addXP(10, `Hafal ${ar}`); }
+      saveState(); updateAllUI(); renderMateriView();
+    }
+
+    // ========================================================================
+    // 8. LABORATORIUM XR (VR 360°, AR KAMERA, 3D OBJEK) & 4 MINI-GAME
+    // ========================================================================
+    let currentMiniGame = 'visual', blitzTimer = null;
+    function switchArenaMode(m) {
+      ['games','vr','ar','3d'].forEach(k => {
+        document.getElementById('arenaTab' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('active', k === m);
+        document.getElementById('arenaPanel' + k.charAt(0).toUpperCase() + k.slice(1)).style.display = k === m ? 'block' : 'none';
+      });
+      if (m !== 'games') initXRLab();
+    }
+    function initXRLab() {
+      document.getElementById('vrObjBab').innerHTML = getSingleObjectSVG('bab');
+      document.getElementById('vrObjSab').innerHTML = getSingleObjectSVG('sabburah');
+      document.getElementById('vrObjNaf').innerHTML = getSingleObjectSVG('nafidzah');
+      document.getElementById('vrObjMak').innerHTML = getSingleObjectSVG('maktab');
+      document.getElementById('arObjHost').innerHTML = getSingleObjectSVG('kitab');
+      document.getElementById('arObjPicker').innerHTML = MUFRADAT_BANK.slice(0, 10).map(it => `<button class="btn btn-outline btn-xs" onclick="selectARObj('${it.key}','${it.ar}','${it.id}')">${it.id}</button>`).join('');
+      set3DModel('haqibah');
+    }
+    function selectARObj(k, ar, id) {
+      document.getElementById('arObjHost').innerHTML = getSingleObjectSVG(k);
+      document.getElementById('arArLabel').textContent = ar;
+      document.getElementById('arIdLabel').textContent = id;
+      speakArabic(ar);
+    }
+    function startARCamera() {
+      const v = document.getElementById('arVideo');
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+          .then(s => { v.srcObject = s; v.style.display = 'block'; document.getElementById('arFallbackBg').style.display = 'none'; showToast('Kamera AR aktif!'); })
+          .catch(() => showToast('Kamera tidak tersedia, menggunakan mode simulasi AR.'));
+      } else showToast('Browser tidak mendukung kamera AR, mode simulasi aktif.');
+    }
+    function toggleVRStereo() { document.getElementById('vrViewport').classList.toggle('vr-stereo'); }
+    function set3DModel(k) {
+      document.getElementById('xr3dObj').innerHTML = getSingleObjectSVG(k);
+      const list = k === 'haqibah'
+        ? [{ ar: 'حَقِيبَةٌ', id: 'Tas Sekolah' }, { ar: 'كِتَابٌ', id: 'Buku di dalam tas' }, { ar: 'قَلَمٌ', id: 'Pena di saku tas' }]
+        : [{ ar: 'بَيْتٌ', id: 'Rumahku' }, { ar: 'بَابٌ', id: 'Pintu depan' }, { ar: 'نَافِذَةٌ', id: 'Jendela rumah' }];
+      document.getElementById('xr3dHotspots').innerHTML = list.map(h => `<button class="quiz-opt" onclick="speakArabic('${h.ar}')"><span>${h.id}</span><span class="ar" style="font-size:1.3rem;color:var(--primary);">${h.ar}</span></button>`).join('');
+    }
+    let vrDrag = false, vrStartX = 0, vrOffset = 0;
+    document.addEventListener('DOMContentLoaded', () => {
+      const p = document.getElementById('vrPano');
+      if (p) {
+        p.addEventListener('mousedown', e => { vrDrag = true; vrStartX = e.clientX - vrOffset; });
+        window.addEventListener('mouseup', () => vrDrag = false);
+        window.addEventListener('mousemove', e => { if (!vrDrag) return; vrOffset = Math.max(-420, Math.min(0, e.clientX - vrStartX)); p.style.transform = `translateX(${vrOffset}px)`; });
+      }
+      const st = document.getElementById('xr3dStage'), ob = document.getElementById('xr3dObj');
+      if (st && ob) {
+        st.addEventListener('mousemove', e => {
+          const r = st.getBoundingClientRect();
+          const rx = ((e.clientY - r.top) / r.height - 0.5) * -28;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 36;
+          ob.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+      }
+    });
+
+    function selectMiniGame(g) {
+      currentMiniGame = g; clearInterval(blitzTimer);
+      document.querySelectorAll('#arenaPanelGames .tab-chip').forEach(b => b.classList.toggle('active', b.dataset.game === g));
+      const box = document.getElementById('miniGameWorkspace');
+      if (g === 'visual') renderVisualQuiz(box);
+      if (g === 'match') renderMatchGame(box);
+      if (g === 'blitz') renderBlitzGame(box);
+      if (g === 'hijaiyah') renderHijaiyahGame(box);
+    }
+    function renderVisualQuiz(box) {
+      const pool = [...MUFRADAT_BANK].sort(() => Math.random() - 0.5).slice(0, 4);
+      const target = pool[0], opts = [...pool].sort(() => Math.random() - 0.5);
+      box.innerHTML = `<h3 style="font-size:1.08rem;font-weight:800;margin-bottom:0.55rem;">🎯 Tebak Visual Kosakata</h3><div style="text-align:center;padding:0.95rem;background:var(--primary-soft);border-radius:16px;margin-bottom:0.85rem;"><div style="width:235px;height:168px;margin:0 auto 0.5rem;">${getSingleObjectSVG(target.key)}</div><div style="font-size:0.88rem;font-weight:700;">Apa Bahasa Arab dari gambar di atas?</div></div><div class="grid-2">${opts.map(o => `<button class="quiz-opt ar" style="justify-content:center;font-size:1.5rem;" onclick="checkVis('${o.ar}','${target.ar}')">${o.ar}</button>`).join('')}</div><div class="feedback-box" id="visFb"></div>`;
+    }
+    function checkVis(c, t) {
+      const fb = document.getElementById('visFb');
+      if (c === t) { speakArabic(t); fb.className = 'feedback-box show ok'; fb.textContent = `✅ Benar! Gambar tersebut adalah ${t}.`; addXP(15, `Tebak Visual ${t}`); setTimeout(() => renderVisualQuiz(document.getElementById('miniGameWorkspace')), 950); }
+      else { fb.className = 'feedback-box show err'; fb.textContent = `💡 Kurang tepat, yang benar adalah ${t}.`; }
+    }
+    let selMatchAr = null, doneMatch = [];
+    function renderMatchGame(box) {
+      selMatchAr = null; doneMatch = [];
+      const sample = [...MUFRADAT_BANK].sort(() => Math.random() - 0.5).slice(0, 5), shuf = [...sample].sort(() => Math.random() - 0.5);
+      box.innerHTML = `<h3 style="margin-bottom:0.7rem;">🔗 Cocokkan 5 Pasang Mufradat</h3><div class="grid-2"><div style="display:flex;flex-direction:column;gap:0.42rem;">${shuf.map(i => `<button class="quiz-opt" id="mi_${i.ar}" onclick="pickMI('${i.ar}')">${i.id}</button>`).join('')}</div><div style="display:flex;flex-direction:column;gap:0.42rem;">${sample.map(i => `<button class="quiz-opt ar" style="justify-content:center;font-size:1.45rem;" id="ma_${i.ar}" onclick="pickMA('${i.ar}')">${i.ar}</button>`).join('')}</div></div><div class="feedback-box" id="mFb"></div>`;
+    }
+    function pickMA(ar) { if (doneMatch.includes(ar)) return; selMatchAr = ar; speakArabic(ar); document.querySelectorAll('[id^="ma_"]').forEach(b => b.classList.remove('selected')); document.getElementById('ma_' + ar).classList.add('selected'); }
+    function pickMI(ar) {
+      if (!selMatchAr || doneMatch.includes(ar)) return;
+      const fb = document.getElementById('mFb');
+      if (selMatchAr === ar) { doneMatch.push(ar); document.getElementById('ma_' + ar).classList.add('correct'); document.getElementById('mi_' + ar).classList.add('correct'); selMatchAr = null; fb.className = 'feedback-box show ok'; fb.textContent = `✓ Cocok (${doneMatch.length}/5)!`; if (doneMatch.length === 5) addXP(30, 'Menang Cocokkan Mufradat'); }
+      else { fb.className = 'feedback-box show err'; fb.textContent = '✗ Belum cocok!'; }
+    }
+    let bSec = 60, bPts = 0;
+    function renderBlitzGame(box) {
+      bSec = 60; bPts = 0;
+      box.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:0.75rem;"><strong>⚡ Kuis Kilat</strong><span id="bClock">60d</span><span id="bScore">Skor: 0</span></div><div id="bStage"></div>`;
+      nextBlitz();
+      blitzTimer = setInterval(() => { bSec--; const c = document.getElementById('bClock'); if (c) c.textContent = `${bSec}d`; if (bSec <= 0) { clearInterval(blitzTimer); document.getElementById('bStage').innerHTML = `<h4>Waktu habis! Skor: ${bPts}</h4>`; addXP(bPts * 5, 'Kuis Kilat'); } }, 1000);
+    }
+    function nextBlitz() {
+      const pool = [...MUFRADAT_BANK].sort(() => Math.random() - 0.5).slice(0, 4), t = pool[0];
+      document.getElementById('bStage').innerHTML = `<div style="text-align:center;margin-bottom:0.75rem;"><div class="ar" style="font-size:2.2rem;color:var(--primary);">${t.ar}</div></div><div class="grid-2">${pool.sort(() => Math.random() - 0.5).map(o => `<button class="quiz-opt" onclick="if('${o.ar}'==='${t.ar}'){bPts++;document.getElementById('bScore').textContent='Skor: '+bPts;}nextBlitz()">${o.id}</button>`).join('')}</div>`;
+    }
+    function renderHijaiyahGame(box) {
+      const item = { w: 'بَابٌ', l: ['بٌ','ا','بَ'], h: 'Pintu' }; window.hArr = [];
+      box.innerHTML = `<h3 style="margin-bottom:0.5rem;">🧩 Susun Huruf: ${item.h}</h3><div style="display:flex;gap:0.5rem;direction:rtl;margin-bottom:0.7rem;">${item.l.sort(() => Math.random() - 0.5).map(ch => `<button class="btn btn-outline ar" style="font-size:1.5rem;" onclick="window.hArr.push('${ch}');document.getElementById('hP').textContent=window.hArr.join('');">${ch}</button>`).join('')}</div><div class="ar" id="hP" style="font-size:2rem;color:var(--primary);margin-bottom:0.6rem;">—</div><button class="btn btn-primary btn-sm" onclick="if(window.hArr.join('')==='${item.w}'){speakArabic('${item.w}');addXP(20,'Susun Huruf');showToast('Benar!');}else{showToast('Coba lagi!');}">Periksa</button>`;
+    }
+
+    // ========================================================================
+    // 9. FORUM, EVALUASI 12 SOAL + TIMER 10 MENIT + SERTIFIKAT
+    // ========================================================================
+    function renderForumFeed() {
+      document.getElementById('forumFeedList').innerHTML = appState.forumPosts.map(p => `
+        <div class="subcard" style="margin-bottom:0.7rem;">
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:800;color:var(--primary);">
+            <span>${p.author} • ${p.topic}</span>
+            <button class="btn btn-outline btn-xs" onclick="likePost(${p.id})">👍 ${p.likes || 0}</button>
+          </div>
+          ${p.ar ? `<div class="ar" style="font-size:1.35rem;font-weight:700;">${p.ar}</div>` : ''}
+          <p style="font-size:0.86rem;">${p.text}</p>
+        </div>
+      `).join('');
+    }
+    function likePost(id) {
+      const p = appState.forumPosts.find(x => x.id === id);
+      if (p) { p.likes = (p.likes || 0) + 1; saveState(); renderForumFeed(); }
+    }
+    function submitForumPost() {
+      const ar = document.getElementById('forumArInput').value.trim(), text = document.getElementById('forumIdInput').value.trim();
+      if (!ar && !text) return showToast('Tulis pesan dulu!');
+      appState.forumPosts.unshift({ id: Date.now(), author: appState.profile.name, topic: document.getElementById('forumTopic').value, ar, text, time: 'Baru saja', likes: 0 });
+      saveState(); renderForumFeed(); addXP(15, 'Kirim Diskusi');
+    }
+
+    const BASE_EXAM = [
+      { q: 'Bahasa Arab dari "Pintu" adalah...', opts: ['بَابٌ','نَافِذَةٌ','مِفْتَاحٌ','بَيْتٌ'], ans: 0, exp: 'بَابٌ berarti pintu.' },
+      { q: 'Bahasa Arab dari "Jendela" adalah...', opts: ['نَافِذَةٌ','كُرْسِيٌّ','مَكْتَبٌ','قَلَمٌ'], ans: 0, exp: 'نَافِذَةٌ berarti jendela.' },
+      { q: 'Bahasa Arab dari "Kunci" adalah...', opts: ['مِفْتَاحٌ','حَقِيبَةٌ','سَبُّورَةٌ','سَاعَةٌ'], ans: 0, exp: 'مِفْتَاحٌ berarti kunci.' },
+      { q: 'Bahasa Arab dari "Buku" adalah...', opts: ['كِتَابٌ','مِصْبَاحٌ','مَدْرَسَةٌ','مَسْجِدٌ'], ans: 0, exp: 'كِتَابٌ berarti buku.' },
+      { q: 'Bahasa Arab dari "Pena / Pulpen" adalah...', opts: ['قَلَمٌ','كِتَابٌ','بَابٌ','أَبٌ'], ans: 0, exp: 'قَلَمٌ berarti pena.' },
+      { q: 'Bahasa Arab dari "Tas Sekolah" adalah...', opts: ['حَقِيبَةٌ','سَبُّورَةٌ','سَاعَةٌ','بَيْتٌ'], ans: 0, exp: 'حَقِيبَةٌ berarti tas.' },
+      { q: 'Bahasa Arab dari "Papan Tulis" adalah...', opts: ['سَبُّورَةٌ','كُرْسِيٌّ','مَكْتَبٌ','نَافِذَةٌ'], ans: 0, exp: 'سَبُّورَةٌ berarti papan tulis.' },
+      { q: 'Bahasa Arab dari "Meja Belajar" adalah...', opts: ['مَكْتَبٌ','كُرْسِيٌّ','مَسْجِدٌ','أُمٌّ'], ans: 0, exp: 'مَكْتَبٌ berarti meja belajar.' },
+      { q: 'Bahasa Arab dari "Rumah" adalah...', opts: ['بَيْتٌ','مَدْرَسَةٌ','مَسْجِدٌ','مِفْتَاحٌ'], ans: 0, exp: 'بَيْتٌ berarti rumah.' },
+      { q: 'Bahasa Arab dari "Sekolah" adalah...', opts: ['مَدْرَسَةٌ','مَسْجِدٌ','بَيْتٌ','بَابٌ'], ans: 0, exp: 'مَدْرَسَةٌ berarti sekolah.' },
+      { q: 'Bahasa Arab dari "Guru / Ustadz" adalah...', opts: ['أُسْتَاذٌ','طَالِبٌ','أَخٌ','أَبٌ'], ans: 0, exp: 'أُسْتَاذٌ berarti guru.' },
+      { q: 'Bahasa Arab dari "Siswa" adalah...', opts: ['طَالِبٌ','أُسْتَاذٌ','أُمٌّ','بَابٌ'], ans: 0, exp: 'طَالِبٌ berarti siswa.' }
+    ];
+    let exChoices = {}, exTimer = null, exSec = 600;
+    function getAllExamItems() { return [...BASE_EXAM, ...(appState.customQuestions || [])]; }
+    function renderExamIntro() {
+      clearInterval(exTimer);
+      const total = getAllExamItems().length;
+      document.getElementById('examWorkspace').innerHTML = `<div style="text-align:center;padding:1.25rem;"><div style="width:92px;height:92px;margin:0 auto 0.65rem;">${getBrandEmblemSVG(92)}</div><h3 style="margin-bottom:0.4rem;">Ujian Evaluasi (${total} Soal • Timer 10 Menit)</h3><p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:1rem;">Raih nilai ≥ 75 untuk membuka Sertifikat Kelulusan Digital.</p><button class="btn btn-gold" onclick="startExam()">Mulai Ujian Sekarang</button></div>`;
+    }
+    function startExam() {
+      exChoices = {}; exSec = 600; clearInterval(exTimer);
+      const items = getAllExamItems();
+      document.getElementById('examWorkspace').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.9rem;"><strong>Ujian Berlangsung</strong><span class="eyebrow" id="exClock">⏱ 10:00</span></div>` +
+        items.map((it, i) => `<div class="subcard" style="margin-bottom:0.75rem;"><p style="font-weight:700;margin-bottom:0.45rem;">${i+1}. ${it.q}</p><div class="grid-2">${it.opts.map((o, oi) => `<button class="quiz-opt ar" style="justify-content:center;font-size:1.3rem;" onclick="exChoices[${i}]=${oi};this.parentElement.querySelectorAll('.quiz-opt').forEach(b=>b.classList.remove('selected'));this.classList.add('selected');">${o}</button>`).join('')}</div></div>`).join('') +
+        `<button class="btn btn-primary" onclick="finishExam()">Selesai & Lihat Skor</button>`;
+      exTimer = setInterval(() => {
+        exSec--; const m = Math.floor(exSec / 60), s = exSec % 60;
+        const c = document.getElementById('exClock'); if (c) c.textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        if (exSec <= 0) finishExam();
+      }, 1000);
+    }
+    function finishExam() {
+      clearInterval(exTimer);
+      const items = getAllExamItems();
+      let ok = 0; items.forEach((it, i) => { if (exChoices[i] === it.ans) ok++; });
+      const score = Math.round((ok / items.length) * 100);
+      appState.examBestScore = Math.max(appState.examBestScore || 0, score);
+      saveState(); updateAllUI();
+      const cert = score >= 75 ? `
+        <div class="certificate-card">
+          <div style="width:110px;height:110px;margin:0 auto 0.5rem;">${getBrandEmblemSVG(110)}</div>
+          <div class="ar-hero" style="font-size:2rem;color:#B45309;font-weight:700;">شَهَادَةُ التَّقْدِيرِ</div>
+          <h3 style="font-size:1.25rem;margin:0.25rem 0;">Sertifikat Kelulusan Bahasa Arab</h3>
+          <p>Diberikan kepada: <strong>${appState.profile.name} (${appState.profile.grade})</strong></p>
+          <p style="font-size:1.35rem;font-weight:800;color:#0F5132;margin:0.4rem 0;">Skor Akhir: ${score} / 100</p>
+          <button class="btn btn-primary btn-sm no-print" style="margin-top:0.6rem;" onclick="window.print()">🖨️ Cetak Sertifikat</button>
+        </div>` : `<div class="subcard" style="text-align:center;"><h3>Skor Anda: ${score} / 100</h3><p>Raih minimal 75 untuk membuka Sertifikat Kelulusan Digital.</p></div>`;
+      const review = items.map((it, i) => `<div style="font-size:0.82rem;padding:0.45rem 0;border-bottom:1px solid var(--border-neutral);"><strong>${i+1}. ${it.q}</strong> — ${exChoices[i]===it.ans ? '✅ Benar' : '❌ Salah'} (${it.exp || 'Jawaban: '+it.opts[it.ans]})</div>`).join('');
+      document.getElementById('examWorkspace').innerHTML = cert + `<div class="subcard" style="margin-top:1rem;"><h4 style="margin-bottom:0.4rem;">Pembahasan Jawaban</h4>${review}</div><button class="btn btn-outline btn-sm no-print" style="margin-top:0.8rem;" onclick="renderExamIntro()">Ulangi Ujian</button>`;
+    }
+
+    const TASKS_DEF = [
+      { id: 't1', title: 'Tugas 1: 3 Benda di Rumah', desc: 'Tulis dalam Bahasa Arab (misal: بَابٌ، نَافِذَةٌ، مِفْتَاحٌ).' },
+      { id: 't2', title: 'Tugas 2: 3 Alat Belajar', desc: 'Tulis dalam Bahasa Arab (misal: كِتَابٌ، قَلَمٌ، حَقِيبَةٌ).' },
+      { id: 't3', title: 'Tugas 3: Perkenalan Singkat', desc: 'Tulis nama dan kelasmu dalam Bahasa Arab.' }
+    ];
+    function renderTasksView() {
+      document.getElementById('tasksWorkspace').innerHTML = TASKS_DEF.map(t => {
+        const d = appState.tasksData[t.id] || { draft: '', grade: null, feedback: '' };
+        return `<div class="card"><h4 style="margin-bottom:0.3rem;">${t.title}</h4><p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.6rem;">${t.desc}</p><textarea class="form-textarea" rows="3" oninput="appState.tasksData['${t.id}'].draft=this.value;saveState();">${d.draft}</textarea><div style="margin-top:0.5rem;font-size:0.78rem;font-weight:700;color:var(--primary);">Nilai Guru: ${d.grade !== null ? d.grade + '/100' : 'Belum Dinilai'}</div>${d.feedback ? `<div style="font-size:0.76rem;color:var(--text-muted);">Catatan: ${d.feedback}</div>` : ''}</div>`;
+      }).join('');
+    }
+    function openTeacherDashboard() {
+      document.getElementById('teacherSummaryLine').textContent = `Santri: ${appState.profile.name} • XP: ${appState.xp} • Skor: ${appState.examBestScore ?? '-'}`;
+      document.getElementById('teacherTasksGradingList').innerHTML = TASKS_DEF.map(t => {
+        const d = appState.tasksData[t.id] || { draft: '', grade: '', feedback: '' };
+        return `<div class="subcard"><strong>${t.title}</strong><p style="font-size:0.8rem;margin:0.2rem 0;">Jawaban: ${d.draft || '(Kosong)'}</p><div style="display:flex;flex-wrap:wrap;gap:0.4rem;"><input type="number" id="g_${t.id}" class="form-input" value="${d.grade ?? ''}" placeholder="0-100" style="width:90px;" /><input type="text" id="f_${t.id}" class="form-input" value="${d.feedback ?? ''}" placeholder="Catatan guru..." style="flex:1;min-width:140px;" /><button class="btn btn-primary btn-xs" onclick="appState.tasksData['${t.id}'].grade=Number(document.getElementById('g_${t.id}').value);appState.tasksData['${t.id}'].feedback=document.getElementById('f_${t.id}').value;saveState();showToast('Nilai disimpan');">Simpan</button></div></div>`;
+      }).join('');
+      openModal('teacherModal');
+    }
+    function addCustomExamQuestion() {
+      const q = document.getElementById('customQ').value.trim(), o0 = document.getElementById('customO0').value.trim(), o1 = document.getElementById('customO1').value.trim();
+      if (!q || !o0 || !o1) return showToast('Lengkapi pertanyaan dan pilihan!');
+      appState.customQuestions = appState.customQuestions || [];
+      appState.customQuestions.push({ q, opts: [o0, o1], ans: 0, exp: 'Soal kustom guru.' });
+      saveState(); showToast('Soal kustom ditambahkan!');
+      document.getElementById('customQ').value = ''; document.getElementById('customO0').value = ''; document.getElementById('customO1').value = '';
+    }
+    function exportStudentCSV() {
+      const csv = '\uFEFFNama,Kelas,XP,Skor Ujian\n' + `"${appState.profile.name}","${appState.profile.grade}",${appState.xp},${appState.examBestScore ?? 0}`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'rekap_taallam_arabiyah.csv'; a.click();
+    }
+
+    // INIT
+    document.getElementById('headerLogoHost').innerHTML = getBrandEmblemSVG(48);
+    document.getElementById('heroLogoHost').innerHTML = getBrandEmblemSVG(168);
+    document.getElementById('footerLogoHost').innerHTML = getBrandEmblemSVG(74);
+    document.documentElement.setAttribute('data-theme', appState.theme || 'andalusia');
+    updateAllUI();
+  </script>
+</body>
+</html>
